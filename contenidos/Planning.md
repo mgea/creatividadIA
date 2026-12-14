@@ -1,19 +1,18 @@
+---
+title: Planning
+layout: home 
+nav_order: 3
+has_children: true 
+---
 
 
-## Planning 1B
 
-Creatividad e Innovación Audiovisual 
-
-<- [Volver a menu principal](https://github.com/mgea/criav)  
-
-Parte B (Miguel Gea), Lunes 11:00h-13:00h . 
-
-
+## Planning parte-B (Miguel Gea, Lunes 11:00h-13:00h)
 
 
 | Sem  | Tema | Contenido                       | Tool         | Práctica |
 | ---- | ---- | ------------------------------- | ------------ | -------- |
-| 1    |      | Metodologia / braisntorming     | miro         | 1B       |
+| 1    |      | Metodologia / brainstorming     | miro         | 1B       |
 | 2    | 1B-1 | sociedad digital                | miro         | 1B       |
 | 3    | 1B-2 | redes sociales                  | H5P          | 1B       |
 | 4    | 1B-3 | crowdsourcing                   | github       | 1B       |
@@ -23,7 +22,8 @@ Parte B (Miguel Gea), Lunes 11:00h-13:00h .
 | 8    | 2B-4 | DIseño interacción: prototípado | Figma        | 2B       |
 | 9    | 3B-1 | Gaming + Evaluación 2B          |              | 3B       |
 | 10   | 3B-1 | Gaming: Novelas Visuales        | RenP`y       | 3B       |
-|      |      |                                 |              |          |
+| 11   | 4B   | Aspectos Legales                |              |          |
+| 12   |      | Presentación proyectos          |              |          |
 
 
 

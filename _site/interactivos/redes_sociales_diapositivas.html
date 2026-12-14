@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.2 Redes Sociales y Prosumidor — Presentación Interactiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #0f172a;
+      --bg-slide: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Barra superior de controles */
+    header {
+      height: 56px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      color: #f8fafc;
+      border-bottom: 1px solid #334155;
+      font-size: 0.875rem;
+      z-index: 20;
+    }
+
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span.badge {
+      background: var(--accent);
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button.btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.825rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.btn:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    button.btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    button.btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    button.btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Contenedor principal de la diapositiva */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-frame {
+      width: 100%;
+      max-width: 1240px;
+      height: 100%;
+      max-height: 700px;
+      background: var(--bg-slide);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Columna izquierda: Contenido */
+    .slide-content {
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .slide-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .slide-counter {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    h1.slide-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.9rem;
+      line-height: 1.18;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    p.slide-subtitle {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    blockquote.slide-quote {
+      border-left: 3px solid var(--accent);
+      background: #f8fafc;
+      padding: 11px 15px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: #334155;
+      margin-bottom: 18px;
+      line-height: 1.48;
+    }
+
+    ul.slide-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    ul.slide-points li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: #1e293b;
+    }
+
+    ul.slide-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Enlaces de la diapositiva */
+    .slide-links-section {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .links-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 9px;
+      display: block;
+    }
+
+    .links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    a.resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      padding: 5px 11px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    a.resource-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Columna derecha: Imagen ajustada al frame + botón ampliar */
+    .slide-visual {
+      position: relative;
+      background: #f8fafc;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .visual-stage {
+      flex: 1;
+      min-height: 0;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: zoom-in;
+      background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+    }
+
+    .visual-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .visual-stage:hover img {
+      transform: scale(1.018);
+      box-shadow: 0 18px 32px -6px rgba(15, 23, 42, 0.18);
+    }
+
+    .zoom-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      pointer-events: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .visual-stage:hover .zoom-badge {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .visual-caption {
+      flex-shrink: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 14px 24px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Lightbox de ampliación de imagen */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 28px;
+      cursor: zoom-out;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-toolbar {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      gap: 10px;
+      z-index: 102;
+    }
+
+    .lightbox-content {
+      max-width: 94vw;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+
+    .lightbox-content img {
+      max-width: 92vw;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      text-align: center;
+      max-width: 760px;
+      line-height: 1.45;
+    }
+
+    /* Barra de progreso inferior */
+    footer {
+      height: 44px;
+      background: #1e293b;
+      border-top: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px;
+    }
+
+    .dot {
+      width: 28px;
+      height: 6px;
+      border-radius: 999px;
+      background: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      width: 48px;
+    }
+
+    /* Modal Editor JSON en vivo */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 24px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #1e293b;
+      color: #f8fafc;
+      width: 100%;
+      max-width: 860px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      max-height: 85vh;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    textarea#json-editor {
+      width: 100%;
+      height: 420px;
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #json-status {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 900px) {
+      .slide-frame {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 260px;
+        max-height: none;
+      }
+      .slide-content {
+        padding: 24px;
+      }
+      .slide-visual {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      h1.slide-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="badge">Bloque 1B</span>
+      <span>1.2 Redes Sociales: Del Prosumidor a la Economía de la Atención</span>
+    </div>
+    <div class="controls">
+      <button class="btn" id="btn-edit-json" title="Editar estructura JSON de diapositivas, imágenes y enlaces">
+        ⚙️ Editar JSON
+      </button>
+      <button class="btn" id="btn-prev">← Anterior</button>
+      <button class="btn btn-primary" id="btn-next">Siguiente →</button>
+    </div>
+  </header>
+
+  <main id="stage"></main>
+
+  <footer id="pagination"></footer>
+
+  <!-- Lightbox para ampliar la imagen al hacer clic -->
+  <div class="lightbox-overlay" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <div class="lightbox-toolbar">
+      <button class="btn" id="btn-close-lightbox">✕ Cerrar (Esc)</button>
+    </div>
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Modal para editar fácilmente el JSON interno -->
+  <div class="modal-overlay" id="json-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Estructura JSON de la Presentación (Editable en vivo)</h3>
+        <button class="btn" id="btn-close-modal">✕ Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.82rem; color: #cbd5e1;">
+          Modifica cualquier diapositiva, URL de imagen o enlace y pulsa <strong>Aplicar cambios</strong> para actualizar la presentación al instante.
+        </p>
+        <textarea id="json-editor" spellcheck="false"></textarea>
+      </div>
+      <div class="modal-footer">
+        <span id="json-status">Formato JSON válido</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="btn-download-json">⬇️ Descargar JSON</button>
+          <button class="btn btn-primary" id="btn-apply-json">✓ Aplicar cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ESTRUCTURA JSON INTERNA FÁCILMENTE EDITABLE
+       Cada objeto representa una diapositiva con su imagen y lista de enlaces
+       ===================================================================== -->
+  <script id="slides-data" type="application/json">
+  {
+    "tituloPresentacion": "1.2 Redes Sociales y Prosumidor",
+    "diapositivas": [
+      {
+        "id": 1,
+        "categoria": "01 · Teoría de Redes e Historia",
+        "titulo": "De los Seis Grados al Grafo Algorítmico",
+        "subtitulo": "La Sociedad Red (Manuel Castells) desplazó el modelo unidireccional hacia una arquitectura reticular donde cada nodo emite y remezcla información.",
+        "cita": "«Cualquier persona en el planeta está conectada con otra a través de una cadena media de seis conocidos.» — Experimento de Stanley Milgram (1967)",
+        "puntos": [
+          "Teoría de grafos: Seis grados de separación (Milgram) y el Oráculo de Bacon.",
+          "1997–2003: Six Degrees (primeros perfiles), Friendster, MySpace y LinkedIn.",
+          "2004–2011: Auge de la Web 2.0 (Facebook, YouTube, Twitter) y giro visual (Instagram, Snapchat).",
+          "2016–Actualidad (TikTok): El algoritmo de intereses desplaza a la red de contactos."
+        ],
+        "imagen": {
+          "url": "https://oracleofbacon.org/images/bacon-graph.jpg",
+          "alt": "Grafo de conectividad del Oráculo de Bacon",
+          "pie": "El Oráculo de Bacon: representación visual de la conectividad en red."
+        },
+        "enlaces": [
+          { "texto": "Seis grados de separación", "url": "https://es.wikipedia.org/wiki/Seis_grados_de_separaci%C3%B3n" },
+          { "texto": "Oráculo de Bacon", "url": "https://oracleofbacon.org/" },
+          { "texto": "Historia de Six Degrees (BBC)", "url": "https://www.bbc.com/mundo/noticias-48558989" },
+          { "texto": "Evolución de las RRSS", "url": "https://concepto.de/redes-sociales/" }
+        ]
+      },
+      {
+        "id": 2,
+        "categoria": "02 · El Sujeto Digital",
+        "titulo": "El Prosumidor y el «YO» como Marca",
+        "subtitulo": "Acuñado por Alvin Toffler en La tercera ola (1980), el prosumidor deja de ser espectador pasivo para fabricar su propia identidad digital.",
+        "cita": "«El prosumidor es el usuario que produce al mismo tiempo que consume los contenidos y significados que circulan en la red.» — Alvin Toffler (1980)",
+        "puntos": [
+          "De la privacidad web a la exposición pública: «The Me Me Me Generation» (Time, 2013).",
+          "El selfie como autorretrato digital orientado a la validación social inmediata.",
+          "Identidad performativa (TikTok): Vídeos verticales breves y dominio de tendencias.",
+          "Identidad profesional (LinkedIn) e identidad visual (Instagram): Currículum vs. curación estética."
+        ],
+        "imagen": {
+          "url": "https://content.time.com/time/daily/2013/1305/360_cover_0509.jpg",
+          "alt": "Portada de la revista Time sobre The Me Me Me Generation",
+          "pie": "Portada de Time (2013): el auge del Yo como marca personal en redes sociales."
+        },
+        "enlaces": [
+          { "texto": "The Third Wave (Alvin Toffler)", "url": "https://archive.org/details/the-third-wave-by-alvin-toffler-z-lib.org" },
+          { "texto": "The Me Me Me Generation (Time)", "url": "https://content.time.com/time/subscriber/article/0,33009,2143001,00.html" },
+          { "texto": "Interactivo: Historia del Selfie", "url": "https://mgea.github.io/PeriodismoMultimedia/content/resources/Selfie.html" }
+        ]
+      },
+      {
+        "id": 3,
+        "categoria": "03 · Lenguajes Nativos",
+        "titulo": "Micronarrativas y Cultura Meme",
+        "subtitulo": "La actividad del prosumidor genera formatos breves basados en la remezcla, la imitación y la captura instantánea de la atención.",
+        "cita": "«Like many Web 2.0 applications, memes diffuse from person to person, but shape and reflect general social mindsets.» — Limor Shifman (2014)",
+        "puntos": [
+          "Economía de los 5 segundos (Juan Carlos Camus): El usuario decide al instante si permanece.",
+          "El meme como unidad cultural: De la parodia colectiva (Doge) a las meme coins.",
+          "Conversación distribuida con #Hashtags: De retos virales (#MannequinChallenge) a movimientos (#MeToo).",
+          "Personajes hipermediáticos y parodia: @Norcoreano, @Farah_Gazan y @RealDonaldTrump."
+        ],
+        "imagen": {
+          "url": "https://upload.wikimedia.org/wikipedia/en/5/5f/Original_Doge_meme.jpg",
+          "alt": "Imagen original del meme Doge",
+          "pie": "Doge: ejemplo paradigmático de meme viral y posterior financiarización digital."
+        },
+        "enlaces": [
+          { "texto": "Tienes 5 Segundos (J. C. Camus)", "url": "https://libros.metabiblioteca.org/items/6946322d-9f1d-4fef-a75f-540493249e15" },
+          { "texto": "Memes in Digital Culture (Shifman)", "url": "https://direct.mit.edu/books/book/2214/Memes-in-Digital-Culture" },
+          { "texto": "Movimiento #MeToo", "url": "https://es.wikipedia.org/wiki/Me_Too_(movimiento)" },
+          { "texto": "TFM: Twitter y Donald Trump", "url": "https://openaccess.uoc.edu/bitstream/10609/83110/6/mfernandezsantiTFM0618memoria.pdf" }
+        ]
+      },
+      {
+        "id": 4,
+        "categoria": "04 · Creator Economy",
+        "titulo": "De la Participación a la Profesionalización",
+        "subtitulo": "La actividad amateur del prosumidor evoluciona hacia una industria profesionalizada que monetiza audiencias, atención y directos.",
+        "cita": "«La economía de los creadores transforma la participación espontánea de los usuarios en modelos de negocio basados en la influencia y la comunidad.»",
+        "puntos": [
+          "Creadores e Influencers: Youtubers, Instagramers y Tiktokers que monetizan mediante patrocinios.",
+          "Perfiles estratégicos: Community Manager y Social Media Strategist en marcas e instituciones.",
+          "Monetización en vivo gamificada: El fenómeno extremo de los cibermendigos en directos.",
+          "Tensión constante entre autenticidad personal y exigencias algorítmicas de publicación."
+        ],
+        "imagen": {
+          "url": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Ecosistema de plataformas sociales y creación de contenido móvil",
+          "pie": "La Creator Economy: nuevos oficios digitales en torno a la producción audiovisual."
+        },
+        "enlaces": [
+          { "texto": "El fenómeno de los cibermendigos", "url": "https://www.elarchivo.com/china-el-fenomeno-los-ciber-mendigos-n5326125" },
+          { "texto": "Micronarrativas audiovisuales (UNIA)", "url": "https://narrativascruzadas.wordpress.com/2016/04/13/micronarrativas-audiovisuales-comprender-y-practicar-memes-vines-y-gif-animados/" }
+        ]
+      },
+      {
+        "id": 5,
+        "categoria": "05 · Impacto Cognitivo y Social",
+        "titulo": "Consecuencias: Infoxicación y Desinformación",
+        "subtitulo": "La sobreabundancia informativa y el diseño persuasivo alteran nuestros hábitos de atención, salud mental y esfera pública.",
+        "cita": "«El prosumidor no remunerado produce contenido gratuitamente y cede datos conductuales que alimentan la economía de la atención.»",
+        "puntos": [
+          "Infoxicación y distracción: Sobrecarga informativa que fragmenta la concentración.",
+          "Sobreexposición: Impacto en el desarrollo cerebral temprano, acoso y exposición extrema.",
+          "Ecosistema de desinformación: Trolls (2011+), Fake News y Posverdad (2016+).",
+          "Síntesis artificial: Irrumpción de los Deepfakes (2020+) y manipulación audiovisual."
+        ],
+        "imagen": {
+          "url": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Flujo continuo de noticias e información digital en dispositivos",
+          "pie": "Infoxicación, posverdad y deepfakes: los riesgos de la hiperconectividad."
+        },
+        "enlaces": [
+          { "texto": "Qué es la Infoxicación", "url": "https://mailrelay.com/es/glosario/infoxicacion/" },
+          { "texto": "Sobreexposición y cerebro (SOM360)", "url": "https://adiccionesconductuales.som360.org/es/entrevista/sobreexposicion-pantallas-provoca-alteraciones-cerebro" },
+          { "texto": "Guía INCIBE sobre Deepfakes", "url": "https://www.incibe.es/aprendeciberseguridad/deepfakes" },
+          { "texto": "La era de la posverdad (UNAV)", "url": "https://www.unav.edu/web/ciencia-razon-y-fe/la-era-de-la-posverdad-la-posveracidad-y-la-charlataneria" }
+        ]
+      },
+      {
+        "id": 6,
+        "categoria": "06 · Diseño Persuasivo",
+        "titulo": "El Dilema de las Redes: Like y Scroll Infinito",
+        "subtitulo": "En The Social Dilemma (Jeff Orlowski, 2020), los propios diseñadores de las plataformas analizan las consecuencias no previstas de sus creaciones.",
+        "cita": "«El scroll infinito es como una copa de vino que se rellena sola: al no haber un final visual, el cerebro no recibe la señal de detenerse.» — Aza Raskin",
+        "puntos": [
+          "Botón «Me gusta» (Justin Rosenstein, 2007): Nació para expandir positividad con un clic.",
+          "Efecto secundario: Se convirtió en métrica de validación social y ansiedad adolescente.",
+          "Scroll Infinito (Aza Raskin, 2006): Diseñado para eliminar la fricción de cambiar de página.",
+          "Consecuencia actual: Anula las pausas cognitivas y maximiza el tiempo de permanencia."
+        ],
+        "imagen": {
+          "url": "https://www.thelemontreeeducation.com/wp-content/uploads/2020/10/redes-sociales-cambio-climatico-963x563.jpg",
+          "alt": "Ilustración conceptual del documental El dilema de las redes sociales",
+          "pie": "El dilema de las redes (Jeff Orlowski, 2020): arquitectura algorítmica y autocontrol."
+        },
+        "enlaces": [
+          { "texto": "Ficha documental (FilmAffinity)", "url": "https://www.filmaffinity.com/es/film640069.html" },
+          { "texto": "Vídeo en YouTube (Archivo)", "url": "https://web.archive.org/web/20200919150329/https://www.youtube.com/watch?v=QEiRXsEqpCA" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    const rawScript = document.getElementById('slides-data');
+    let presentationData = JSON.parse(rawScript.textContent);
+    let currentIndex = 0;
+
+    const stageEl = document.getElementById('stage');
+    const paginationEl = document.getElementById('pagination');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    // Lightbox elementos
+    const lightboxEl = document.getElementById('image-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(url, alt, caption) {
+      if (!url) return;
+      lightboxImg.src = url;
+      lightboxImg.alt = alt || '';
+      lightboxCaption.textContent = caption || alt || '';
+      lightboxEl.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    lightboxEl.addEventListener('click', closeLightbox);
+    document.getElementById('btn-close-lightbox').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeLightbox();
+    });
+
+    // Renderizar diapositiva actual
+    function renderSlide(index) {
+      const slides = presentationData.diapositivas;
+      if (!slides || slides.length === 0) return;
+
+      currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+      const slide = slides[currentIndex];
+
+      const pointsHtml = (slide.puntos || [])
+        .map(p => `<li>${escapeHtml(p)}</li>`)
+        .join('');
+
+      const linksHtml = (slide.enlaces || [])
+        .map(link => `
+          <a class="resource-link" href="${escapeAttr(link.url)}" target="_blank" rel="noopener noreferrer">
+            <span>↗</span> ${escapeHtml(link.texto)}
+          </a>
+        `)
+        .join('');
+
+      const imgUrl = slide.imagen?.url || '';
+      const imgAlt = slide.imagen?.alt || slide.titulo;
+      const imgPie = slide.imagen?.pie || '';
+
+      stageEl.innerHTML = `
+        <article class="slide-frame">
+          <div class="slide-content">
+            <div>
+              <div class="slide-meta">
+                <span class="slide-kicker">${escapeHtml(slide.categoria || '')}</span>
+                <span class="slide-counter">Diapositiva ${currentIndex + 1} de ${slides.length}</span>
+              </div>
+              <h1 class="slide-title">${escapeHtml(slide.titulo)}</h1>
+              <p class="slide-subtitle">${escapeHtml(slide.subtitulo || '')}</p>
+              ${slide.cita ? `<blockquote class="slide-quote">${escapeHtml(slide.cita)}</blockquote>` : ''}
+              <ul class="slide-points">${pointsHtml}</ul>
+            </div>
+
+            ${linksHtml ? `
+              <div class="slide-links-section">
+                <span class="links-label">Recursos y enlaces clave</span>
+                <div class="links-grid">${linksHtml}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="slide-visual">
+            <div class="visual-stage" id="visual-trigger" title="Haz clic para ampliar la imagen">
+              <span class="zoom-badge">🔍 Clic para ampliar</span>
+              <img src="${escapeAttr(imgUrl)}" alt="${escapeAttr(imgAlt)}" />
+            </div>
+            ${imgPie ? `<div class="visual-caption"><span>${escapeHtml(imgPie)}</span></div>` : ''}
+          </div>
+        </article>
+      `;
+
+      // Evento para ampliar imagen al hacer clic
+      const visualTrigger = document.getElementById('visual-trigger');
+      if (visualTrigger) {
+        visualTrigger.addEventListener('click', () => openLightbox(imgUrl, imgAlt, imgPie));
+      }
+
+      // Actualizar botones y paginación
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === slides.length - 1;
+
+      paginationEl.innerHTML = slides
+        .map((_, idx) => `
+          <button
+            class="dot ${idx === currentIndex ? 'active' : ''}"
+            aria-label="Ir a diapositiva ${idx + 1}"
+            onclick="renderSlide(${idx})">
+          </button>
+        `)
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, '&quot;');
+    }
+
+    // Navegación con botones y teclado
+    btnPrev.addEventListener('click', () => renderSlide(currentIndex - 1));
+    btnNext.addEventListener('click', () => renderSlide(currentIndex + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (lightboxEl.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+      if (document.getElementById('json-modal').classList.contains('open')) {
+        if (e.key === 'Escape') document.getElementById('json-modal').classList.remove('open');
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') renderSlide(currentIndex + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') renderSlide(currentIndex - 1);
+    });
+
+    // Lógica del editor JSON en vivo
+    const modal = document.getElementById('json-modal');
+    const jsonEditor = document.getElementById('json-editor');
+    const jsonStatus = document.getElementById('json-status');
+
+    document.getElementById('btn-edit-json').addEventListener('click', () => {
+      jsonEditor.value = JSON.stringify(presentationData, null, 2);
+      jsonStatus.textContent = 'Listo para editar';
+      jsonStatus.style.color = '#94a3b8';
+      modal.classList.add('open');
+    });
+
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    document.getElementById('btn-apply-json').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(jsonEditor.value);
+        if (!Array.isArray(parsed.diapositivas)) {
+          throw new Error('El JSON debe contener un array "diapositivas".');
+        }
+        presentationData = parsed;
+        rawScript.textContent = JSON.stringify(parsed, null, 2);
+        renderSlide(0);
+        modal.classList.remove('open');
+      } catch (err) {
+        jsonStatus.textContent = 'Error de sintaxis JSON: ' + err.message;
+        jsonStatus.style.color = '#f87171';
+      }
+    });
+
+    document.getElementById('btn-download-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(presentationData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'diapositivas_redes_sociales.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Inicializar
+    renderSlide(0);
+  </script>
+</body>
+</html>

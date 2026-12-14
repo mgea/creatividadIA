@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De la Economía de la Información a la Era de la Cognición y la Singularidad</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            slateCard: '#0F172A',
+            era2000: '#38BDF8',
+            era2026: '#F59E0B',
+            eraEmerald: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base y estética editorial ejecutiva */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #070B14;
+      color: #F1F5F9;
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Fondo ambiental elegante en modo oscuro */
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 50% 45%, rgba(15, 23, 42, 0.92) 0%, #070B14 100%);
+    }
+
+    /* Tarjetas con profundidad y bordes sutiles */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+    }
+
+    .card-2000 {
+      background: linear-gradient(155deg, rgba(14, 116, 144, 0.16) 0%, rgba(15, 23, 42, 0.85) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.1);
+    }
+
+    .card-2026 {
+      background: linear-gradient(155deg, rgba(217, 119, 6, 0.15) 0%, rgba(15, 23, 42, 0.88) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      box-shadow: 0 12px 30px -10px rgba(245, 158, 11, 0.12);
+    }
+
+    .card-emerald {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.14) 0%, rgba(15, 23, 42, 0.88) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    /* Transiciones de diapositivas */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Estilo para citas destacadas */
+    .quote-block {
+      font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+      transition: all 0.25s ease;
+    }
+
+    body.focus-quotes .quote-block {
+      background: rgba(245, 158, 11, 0.14) !important;
+      border-color: rgba(245, 158, 11, 0.7) !important;
+      transform: scale(1.015);
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.18);
+    }
+
+    /* Scrollbar refinada */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 158, 11, 0.5);
+    }
+  </style>
+</head>
+<body class="ambient-bg min-h-screen flex flex-col justify-between selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Barra de Progreso Superior -->
+  <div class="fixed top-0 left-0 w-full h-1.5 bg-slate-900/90 z-50">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 transition-all duration-500 ease-out" style="width: 12.5%;"></div>
+  </div>
+
+  <!-- Cabecera Ejecutiva -->
+  <header class="w-full max-w-7xl mx-auto px-4 sm:px-8 pt-5 pb-3 flex items-center justify-between gap-3 z-40">
+    <!-- Identidad -->
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-amber-500 flex items-center justify-center text-slate-950 font-extrabold shadow-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      </div>
+      <div class="hidden sm:block">
+        <span class="text-[11px] uppercase tracking-widest text-amber-400/90 font-semibold block">Ensayo Visual & Marco Teórico</span>
+        <span class="text-sm font-medium text-slate-200">Ecosistema Digital 2000+ <span class="text-slate-500 mx-1">vs.</span> Ecosistema IA 2026</span>
+      </div>
+    </div>
+
+    <!-- Controles Superiores: Leyenda, Modo Citas, Pantalla Completa e Índice -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Leyenda rápida -->
+      <div class="hidden lg:flex items-center gap-3 text-xs font-medium bg-slate-900/90 border border-slate-800 px-3.5 py-1.5 rounded-full">
+        <span class="flex items-center gap-1.5 text-sky-400">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span> 2000+ (Red / Información)
+        </span>
+        <span class="text-slate-600">|</span>
+        <span class="flex items-center gap-1.5 text-amber-400">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span> 2026 (IA / Cognición)
+        </span>
+      </div>
+
+      <!-- Botón Resaltar Citas -->
+      <button id="quoteModeBtn" onclick="toggleQuoteMode()" title="Destacar citas textuales" class="flex items-center gap-1.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs font-medium px-3 py-2 rounded-xl transition cursor-pointer">
+        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+        </svg>
+        <span class="hidden md:inline">Citas</span>
+      </button>
+
+      <!-- Botón Pantalla Completa -->
+      <button onclick="toggleFullScreen()" title="Proyectar a pantalla completa" class="flex items-center justify-center bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 p-2 rounded-xl transition cursor-pointer">
+        <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+      </button>
+
+      <!-- Menú Índice de Diapositivas -->
+      <div class="relative">
+        <button id="tocToggleBtn" onclick="toggleTocMenu()" class="flex items-center gap-2 bg-slate-900/95 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl transition cursor-pointer">
+          <span class="text-amber-400 font-mono text-xs" id="slideCounterBadge">1/8</span>
+          <span id="currentSlideTitleLabel" class="max-w-[120px] sm:max-w-[190px] truncate">Portada</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="tocMenu" class="hidden absolute right-0 mt-2 w-72 sm:w-80 glass-panel rounded-2xl p-2 z-50 border border-slate-700 shadow-2xl">
+          <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400 border-b border-slate-800 mb-1">
+            Índice de Diapositivas
+          </div>
+          <div id="tocList" class="space-y-1 max-h-80 overflow-y-auto">
+            <!-- Rellenado dinámicamente -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal de Diapositivas -->
+  <main id="slidesContainer" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-center relative">
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 1: PORTADA                                                -->
+    <!-- ===================================================================== -->
+    <section class="slide active w-full flex-col items-center text-center py-4 sm:py-8" data-title="1. Portada">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/30 text-xs sm:text-sm text-amber-300 mb-6 shadow-md">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>Transición Histórica • 2000–2026+</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-5xl mb-6 text-white">
+        De la <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-cyan-400">Economía de la Información</span> a la 
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-400">Era de la Cognición y la Singularidad</span>
+      </h1>
+
+      <p class="text-base sm:text-xl text-slate-300 max-w-3xl font-light leading-relaxed mb-8">
+        Comparativa estructural entre el <strong class="text-sky-400 font-semibold">Ecosistema Digital (2000+)</strong> y el <strong class="text-amber-400 font-semibold">Ecosistema IA Actual (2026)</strong>: infraestructura, software, ciclos de capital y el horizonte evolutivo de Ray Kurzweil.
+      </p>
+
+      <!-- Dos bloques comparativos de apertura -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full max-w-4xl mb-9 text-left">
+        <div class="card-2000 rounded-2xl p-6 transition hover:border-sky-400/60">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-300 bg-sky-950/90 px-3 py-1 rounded-full border border-sky-500/30">2000+ • Web 1.0 & 2.0</span>
+            <span class="text-sky-400 font-mono text-xs">Castells • O'Reilly • Pérez</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1.5">Digitalización y Sociedad Red</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Conectividad global, código determinista ("Software 1.0"), escasez de atención humana y monetización basada en publicidad y clics.
+          </p>
+        </div>
+
+        <div class="card-2026 rounded-2xl p-6 transition hover:border-amber-400/60">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-950/90 px-3 py-1 rounded-full border border-amber-500/30">2026 • Era Agéntica</span>
+            <span class="text-amber-400 font-mono text-xs">Karpathy • Mollick • Kurzweil</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1.5">Cognición Sintética y Singularidad</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Industrialización del razonamiento, "Software 2.0", agentes autónomos, clústeres de cómputo y convergencia hombre-máquina.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button onclick="nextSlide()" class="group inline-flex items-center gap-3 bg-gradient-to-r from-sky-500 to-amber-500 hover:from-sky-400 hover:to-amber-400 text-slate-950 font-bold px-7 py-3.5 rounded-2xl shadow-lg shadow-amber-950/40 transition transform hover:-translate-y-0.5 cursor-pointer">
+          <span>Comenzar Presentación</span>
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+        <button onclick="goToSlide(6)" class="inline-flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-500/30 font-medium px-5 py-3.5 rounded-2xl transition cursor-pointer">
+          <span>Ir directo a Ray Kurzweil</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 2: MATRIZ COMPARATIVA INTERACTIVA                         -->
+    <!-- ===================================================================== -->
+    <section class="slide w-full flex-col py-3" data-title="2. Matriz Comparativa">
+      <div class="mb-4 flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400 block mb-1">Vista Panorámica • 6 Dimensiones</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Matriz Comparativa Interactiva</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+          Filtra por dimensión o haz clic en cualquier tarjeta para expandir los detalles operativos y autores clave.
+        </p>
+      </div>
+
+      <!-- Botones de Filtro -->
+      <div id="dimensionFilters" class="flex flex-wrap gap-2 mb-4">
+        <button onclick="selectDimension('all')" data-dim="all" class="dim-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 transition cursor-pointer">
+          Todas (6)
+        </button>
+        <button onclick="selectDimension('valor')" data-dim="valor" class="dim-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 hover:bg-slate-800 border border-slate-700/70 transition cursor-pointer">
+          Propuesta de Valor
+        </button>
+        <button onclick="selectDimension('interfaz')" data-dim="interfaz" class="dim-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 hover:bg-slate-800 border border-slate-700/70 transition cursor-pointer">
+          Interfaz
+        </button>
+        <button onclick="selectDimension('arquitectura')" data-dim="arquitectura" class="dim-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 hover:bg-slate-800 border border-slate-700/70 transition cursor-pointer">
+          Arquitectura
+        </button>
+        <button onclick="selectDimension('infraestructura')" data-dim="infraestructura" class="dim-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 hover:bg-slate-800 border border-slate-700/70 transition cursor-pointer">
+          Infraestructura
+        </button>
+        <button onclick="selectDimension('economia')" data-dim="economia" class="dim-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 hover:bg-slate-800 border border-slate-700/70 transition cursor-pointer">
+          Economía
+        </button>
+        <button onclick="selectDimension('rol')" data-dim="rol" class="dim-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 hover:bg-slate-800 border border-slate-700/70 transition cursor-pointer">
+          Rol del Usuario
+        </button>
+      </div>
+
+      <!-- Contenedor Dinámico de la Matriz -->
+      <div id="matrixContainer" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+        <!-- Renderizado via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 3: EJE 1 — INFRAESTRUCTURA Y PODER                        -->
+    <!-- ===================================================================== -->
+    <section class="slide w-full flex-col py-3" data-title="3. Eje 1: Infraestructura y Poder">
+      <div class="mb-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-400 block mb-1">Eje 1 • Naturaleza del Cambio y Poder</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white">De la <span class="text-sky-400">Sociedad Red</span> a la <span class="text-amber-400">Ola de la Contención</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <!-- Columna 2000+: Manuel Castells -->
+        <div class="card-2000 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-950 text-sky-300 border border-sky-500/30">Paradigma 2000+</span>
+              <span class="text-xs font-mono text-sky-400">La Era de la Información (1996–2000)</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-1">Manuel Castells</h3>
+            <p class="text-sm text-sky-300 font-medium mb-4">Sociólogo • Teórico de la Sociedad Red</p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+              Definió el cambio de siglo en torno a la morfología de red: el poder residía en los nodos de telecomunicación, los flujos globales de datos y la capacidad de interconexión digital entre personas y mercados.
+            </p>
+          </div>
+
+          <blockquote class="quote-block bg-slate-950/75 border-l-4 border-sky-400 rounded-r-xl p-4 sm:p-5 text-slate-200 italic text-sm sm:text-base leading-relaxed">
+            “La información es el ingrediente clave de nuestra organización social, y los flujos de mensajes e imágenes entre redes constituyen la fibra básica de nuestra estructura social.”
+            <footer class="not-italic text-xs font-semibold text-sky-400 mt-2">— Manuel Castells</footer>
+          </blockquote>
+        </div>
+
+        <!-- Columna 2026: Mustafa Suleyman -->
+        <div class="card-2026 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-500/30">Paradigma 2026</span>
+              <span class="text-xs font-mono text-amber-400">The Coming Wave (2023)</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-1">Mustafa Suleyman</h3>
+            <p class="text-sm text-amber-300 font-medium mb-4">Cofundador de DeepMind • CEO de Microsoft AI</p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+              Argumenta que la IA no es una mera red de distribución de mensajes, sino una tecnología de propósito general que multiplica la capacidad de acción autónoma, desplazando el poder hacia el cómputo y la gobernanza.
+            </p>
+          </div>
+
+          <blockquote class="quote-block bg-slate-950/75 border-l-4 border-amber-400 rounded-r-xl p-4 sm:p-5 text-slate-200 italic text-sm sm:text-base leading-relaxed">
+            “La inteligencia es la fuerza impulsora detrás de todo progreso humano; ahora estamos a punto de sintetizarla y distribuirla a escala.”
+            <footer class="not-italic text-xs font-semibold text-amber-400 mt-2">— Mustafa Suleyman</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <!-- Síntesis inferior -->
+      <div class="mt-5 glass-panel rounded-xl px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
+        <span class="font-semibold text-emerald-400 uppercase tracking-wider">Clave Estructural:</span>
+        <span class="text-slate-300">El cuello de botella pasa del <strong>ancho de banda y fibra óptica</strong> (2000) a los <strong>clústeres de GPUs, silicio y capacidad energética</strong> (2026).</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 4: EJE 2 — ARQUITECTURA TÉCNICA                           -->
+    <!-- ===================================================================== -->
+    <section class="slide w-full flex-col py-3" data-title="4. Eje 2: Arquitectura Técnica">
+      <div class="mb-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400 block mb-1">Eje 2 • Paradigma de Ingeniería y Software</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white">Del <span class="text-sky-400">Software 1.0</span> al <span class="text-amber-400">Software 2.0 & Agentes</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <!-- Columna 2000+: Marc Andreessen -->
+        <div class="card-2000 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-950 text-sky-300 border border-sky-500/30">Software 1.0 (2000+)</span>
+              <span class="text-xs font-mono text-sky-400">Código Determinista</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-1">Marc Andreessen</h3>
+            <p class="text-sm text-sky-300 font-medium mb-4">Creador de Netscape • Ensayo “Why Software Is Eating the World”</p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+              Sintetizó la revolución digital de los 2000: industrias físicas (música, comercio, banca) transformadas en bases de datos relacionales y reglas lógicas explícitas (<code class="text-sky-300 bg-slate-950 px-1.5 py-0.5 rounded text-xs">if / then / else</code>) escritas línea a línea por ingenieros.
+            </p>
+          </div>
+
+          <blockquote class="quote-block bg-slate-950/75 border-l-4 border-sky-400 rounded-r-xl p-4 sm:p-5 text-slate-200 italic text-sm sm:text-base leading-relaxed">
+            “El software se está comiendo el mundo: cada industria tradicional está siendo reorganizada mediante aplicaciones web deterministas escalables globalmente.”
+            <footer class="not-italic text-xs font-semibold text-sky-400 mt-2">— Marc Andreessen (Síntesis era Web 2000–2011)</footer>
+          </blockquote>
+        </div>
+
+        <!-- Columna 2026: Andrej Karpathy -->
+        <div class="card-2026 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-500/30">Software 2.0 & Agentes (2026)</span>
+              <span class="text-xs font-mono text-amber-400">Modelos Probabilísticos</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-1">Andrej Karpathy</h3>
+            <p class="text-sm text-amber-300 font-medium mb-4">Cofundador de OpenAI • Exdirector de IA en Tesla</p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+              Explica cómo la programación muta hacia arquitecturas neuronales fundacionales y sistemas agénticos capaces de razonar, usar herramientas y autocorregirse sin reglas codificadas manualmente.
+            </p>
+          </div>
+
+          <blockquote class="quote-block bg-slate-950/75 border-l-4 border-amber-400 rounded-r-xl p-4 sm:p-5 text-slate-200 italic text-sm sm:text-base leading-relaxed">
+            “Software 1.0 es código que escribimos nosotros. Software 2.0 es código escrito por la optimización sobre un espacio de pesos neuronales; los humanos nos convertimos en curadores de datos y supervisores.”
+            <footer class="not-italic text-xs font-semibold text-amber-400 mt-2">— Andrej Karpathy</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="mt-5 glass-panel rounded-xl px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
+        <span class="font-semibold text-emerald-400 uppercase tracking-wider">Evolución Técnica:</span>
+        <span class="text-slate-300">De <strong>aplicaciones pasivas que esperan clics</strong> a <strong>flujos multi-agente que planifican y ejecutan objetivos</strong>.</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 5: EJE 3 — INTERFAZ, ATENCIÓN Y CO-INTELIGENCIA           -->
+    <!-- ===================================================================== -->
+    <section class="slide w-full flex-col py-3" data-title="5. Eje 3: Atención y Co-inteligencia">
+      <div class="mb-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-400 block mb-1">Eje 3 • Interfaz Humano-Máquina</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white">De la <span class="text-sky-400">Economía de la Atención</span> a la <span class="text-amber-400">Co-Inteligencia</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <!-- Columna 2000+: Tim O'Reilly & Herbert Simon -->
+        <div class="card-2000 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-950 text-sky-300 border border-sky-500/30">Web 2.0 (2000+)</span>
+              <span class="text-xs font-mono text-sky-400">Búsqueda y Participación</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-1">Tim O'Reilly & Herbert Simon</h3>
+            <p class="text-sm text-sky-300 font-medium mb-4">Arquitectura de la Participación y Escasez Cognitiva</p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+              Tim O'Reilly (2005) definió la Web 2.0 como plataformas donde el usuario (*prosumidor*) crea contenido y navega enlaces manualmente. Esto activó la célebre ley del Nobel Herbert Simon sobre la saturación informativa.
+            </p>
+          </div>
+
+          <blockquote class="quote-block bg-slate-950/75 border-l-4 border-sky-400 rounded-r-xl p-4 sm:p-5 text-slate-200 italic text-sm sm:text-base leading-relaxed">
+            “Una riqueza de información crea una pobreza de atención, y la necesidad de asignar esa atención de manera eficiente entre la sobreabundancia de fuentes.”
+            <footer class="not-italic text-xs font-semibold text-sky-400 mt-2">— Herbert Simon (Marco fundamental de la Web 2000+)</footer>
+          </blockquote>
+        </div>
+
+        <!-- Columna 2026: Kevin Kelly & Ethan Mollick -->
+        <div class="card-2026 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-500/30">Interfaz Agéntica (2026)</span>
+              <span class="text-xs font-mono text-amber-400">Cognificación y Delegación</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-1">Ethan Mollick & Kevin Kelly</h3>
+            <p class="text-sm text-amber-300 font-medium mb-4">Wharton School (“Co-Intelligence”) & Wired (“The Inevitable”)</p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+              Kevin Kelly anticipó la <em>“cognificación”</em> ubicua (dotar de IA a cada objeto y servicio). Ethan Mollick demuestra cómo pasamos de buscar documentos a colaborar con una inteligencia sintética que actúa como compañera.
+            </p>
+          </div>
+
+          <blockquote class="quote-block bg-slate-950/75 border-l-4 border-amber-400 rounded-r-xl p-4 sm:p-5 text-slate-200 italic text-sm sm:text-base leading-relaxed">
+            “La IA no es solo una herramienta; es una forma de co-inteligencia. Ya no somos meros operadores de software, sino directores que negocian resultados con sistemas que piensan de manera distinta a nosotros.”
+            <footer class="not-italic text-xs font-semibold text-amber-400 mt-2">— Ethan Mollick, Co-Intelligence (2024)</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="mt-5 glass-panel rounded-xl px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
+        <span class="font-semibold text-emerald-400 uppercase tracking-wider">Salto de Interfaz:</span>
+        <span class="text-slate-300">De <strong>navegar 10 enlaces azules y filtrar manualmente</strong> a <strong>expresar intención y auditar resultados ejecutados</strong>.</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 6: EJE 4 — CICLOS ECONÓMICOS Y CAPITAL                    -->
+    <!-- ===================================================================== -->
+    <section class="slide w-full flex-col py-3" data-title="6. Eje 4: Ciclos Económicos y Capital">
+      <div class="mb-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400 block mb-1">Eje 4 • Economía Política y Financiación</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white">De la <span class="text-sky-400">Burbuja Puntocom</span> al <span class="text-amber-400">Capitalismo de Cómputo</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <!-- Columna 2000+: Carlota Pérez -->
+        <div class="card-2000 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-950 text-sky-300 border border-sky-500/30">Ciclo 2000+</span>
+              <span class="text-xs font-mono text-sky-400">Irrupción Especulativa</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-1">Carlota Pérez</h3>
+            <p class="text-sm text-sky-300 font-medium mb-4">Economista • “Revoluciones Tecnológicas y Capital Financiero” (2002)</p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+              Demostró que la burbuja puntocom del 2000 siguió el patrón histórico: el capital especulativo sobre-financió startups sin ingresos pero dejó instalada la infraestructura de fibra óptica global para el despliegue posterior.
+            </p>
+          </div>
+
+          <blockquote class="quote-block bg-slate-950/75 border-l-4 border-sky-400 rounded-r-xl p-4 sm:p-5 text-slate-200 italic text-sm sm:text-base leading-relaxed">
+            “Cada revolución tecnológica atraviesa una fase de frenesí financiero que instala la infraestructura básica, seguida de un colapso y una edad de oro de despliegue productivo.”
+            <footer class="not-italic text-xs font-semibold text-sky-400 mt-2">— Carlota Pérez</footer>
+          </blockquote>
+        </div>
+
+        <!-- Columna 2026: Shoshana Zuboff & Dario Amodei -->
+        <div class="card-2026 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-500/30">Ciclo 2026</span>
+              <span class="text-xs font-mono text-amber-400">Infraestructura y Cognición</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-1">Shoshana Zuboff & Dario Amodei</h3>
+            <p class="text-sm text-amber-300 font-medium mb-4">Harvard Business School & CEO de Anthropic</p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+              Si Zuboff (<em>Capitalismo de la Vigilancia</em>) señaló que los 2000 monetizaban datos conductuales para predecir clics, Dario Amodei describe una economía financiada por flujos de caja reales que vende razonamiento y ciencia a escala.
+            </p>
+          </div>
+
+          <blockquote class="quote-block bg-slate-950/75 border-l-4 border-amber-400 rounded-r-xl p-4 sm:p-5 text-slate-200 italic text-sm sm:text-base leading-relaxed">
+            “La IA avanzada será equivalente a tener un país de genios en un centro de datos, capaz de comprimir un siglo de progreso científico y económico en una década.”
+            <footer class="not-italic text-xs font-semibold text-amber-400 mt-2">— Dario Amodei, Machines of Loving Grace (2024)</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="mt-5 glass-panel rounded-xl px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
+        <span class="font-semibold text-emerald-400 uppercase tracking-wider">Diferencia Financiera:</span>
+        <span class="text-slate-300">De <strong>startups sin beneficios en 2000</strong> a <strong>hiperescaladores con cientos de miles de millones en CAPEX físico real en 2026</strong>.</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 7: EJE 5 (NUEVO) — RAY KURZWEIL Y LA SINGULARIDAD         -->
+    <!-- ===================================================================== -->
+    <section class="slide w-full flex-col py-2" data-title="7. Eje 5: Ray Kurzweil y la Singularidad">
+      <div class="mb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400 block mb-1">Eje 5 • El Horizonte Evolutivo (1999 – 2026 – 2045)</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Ray Kurzweil: De las <span class="text-sky-400">Máquinas Espirituales</span> a la <span class="text-amber-400">Singularidad</span></h2>
+        </div>
+        <span class="text-xs font-mono text-emerald-400 bg-emerald-950/70 border border-emerald-500/30 px-3 py-1 rounded-full self-start">
+          Obras: 1999 • 2005 • 2024
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Columna Izquierda: Marco Teórico y Cita (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Concepto 1 -->
+            <div class="card-2000 rounded-2xl p-5">
+              <div class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-1.5">1. Máquinas Espirituales (1999)</div>
+              <h3 class="text-base font-bold text-white mb-2">Emulación y Conciencia Sintética</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                En <em>La era de las máquinas espirituales</em>, Kurzweil anticipó que los sistemas computacionales no solo calcularían, sino que emularían la creatividad, la emoción y la sensibilidad humana, difuminando la frontera entre lo biológico y lo artificial.
+              </p>
+            </div>
+
+            <!-- Concepto 2 -->
+            <div class="card-2026 rounded-2xl p-5">
+              <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1.5">2. Fusión Hombre-Máquina (2005 / 2024)</div>
+              <h3 class="text-base font-bold text-white mb-2">Neocórtex en la Nube</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                En <em>La singularidad está cerca</em> y <em>The Singularity Is Nearer</em>, plantea la Ley de Rendimientos Acelerados: la fusión de nuestra inteligencia biológica con capas de neocórtex sintético conectado a la nube hacia 2029–2045.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cita Textual Destacada de Ray Kurzweil -->
+          <blockquote class="quote-block glass-panel border-l-4 border-amber-400 rounded-r-2xl p-5 text-slate-100 italic text-sm sm:text-base leading-relaxed">
+            “La Singularidad representará la culminación de la fusión entre nuestro pensamiento y existencia biológicos con nuestra tecnología, dando lugar a un mundo que sigue siendo humano pero que trasciende nuestras raíces biológicas. No habrá distinción, después de la Singularidad, entre humano y máquina.”
+            <footer class="not-italic text-xs font-semibold text-amber-400 mt-2.5 flex flex-wrap items-center justify-between gap-2">
+              <span>— Ray Kurzweil, The Singularity Is Near / Nearer</span>
+              <span class="text-sky-400 font-mono">Ley de Rendimientos Acelerados</span>
+            </footer>
+          </blockquote>
+        </div>
+
+        <!-- Columna Derecha: Mini-Simulador Interactivo Exponencial vs Lineal (5 cols) -->
+        <div class="lg:col-span-5 glass-panel rounded-2xl p-5 border border-amber-500/30 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Simulador Interactivo</span>
+              <span id="simYearBadge" class="text-xs font-mono bg-slate-900 text-emerald-400 px-2.5 py-0.5 rounded-md border border-slate-700">Año: 2026</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-1">Intuición Lineal (2000) vs. Curva Acelerada</h3>
+            <p class="text-xs text-slate-400 mb-3">
+              Alterna el modelo cognitivo o desplaza el año para observar el "codo de la curva" hacia la Singularidad.
+            </p>
+
+            <!-- Botones de Alternancia del Simulador -->
+            <div class="grid grid-cols-2 gap-2 mb-3">
+              <button id="btnLinearMode" onclick="setSimMode('linear')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-sky-400 transition cursor-pointer">
+                Intuición Lineal (2000)
+              </button>
+              <button id="btnExpMode" onclick="setSimMode('exponential')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-slate-950 border border-amber-400 transition cursor-pointer">
+                Ley Acelerada (Kurzweil)
+              </button>
+            </div>
+          </div>
+
+          <!-- Lienzo SVG del Gráfico Interactivo -->
+          <div class="relative w-full bg-slate-950/90 rounded-xl border border-slate-800 p-3 mb-3">
+            <svg id="kurzweilChart" viewBox="0 0 360 165" class="w-full h-36 overflow-visible">
+              <!-- Cuadrícula sutil -->
+              <line x1="35" y1="20" x2="35" y2="140" stroke="#334155" stroke-width="1" />
+              <line x1="35" y1="140" x2="345" y2="140" stroke="#334155" stroke-width="1" />
+              <line x1="35" y1="80" x2="345" y2="80" stroke="#1E293B" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="35" y1="35" x2="345" y2="35" stroke="#1E293B" stroke-width="1" stroke-dasharray="3,3" />
+
+              <!-- Etiquetas Ejes -->
+              <text x="35" y="155" fill="#94A3B8" font-size="9" font-family="monospace">2000</text>
+              <text x="125" y="155" fill="#94A3B8" font-size="9" font-family="monospace">2015</text>
+              <text x="210" y="155" fill="#F59E0B" font-size="9" font-weight="bold" font-family="monospace">2026</text>
+              <text x="315" y="155" fill="#10B981" font-size="9" font-weight="bold" font-family="monospace">2045</text>
+              <text x="8" y="38" fill="#64748B" font-size="8" font-family="monospace">10^16</text>
+              <text x="8" y="83" fill="#64748B" font-size="8" font-family="monospace">10^10</text>
+              <text x="8" y="138" fill="#64748B" font-size="8" font-family="monospace">10^4</text>
+
+              <!-- Curva Lineal (2000 Intuition) -->
+              <path id="linearPath" d="M 35 135 L 340 85" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="5,4" opacity="0.85" />
+
+              <!-- Curva Exponencial (Kurzweil) -->
+              <path id="expPath" d="M 35 137 Q 170 134, 215 102 T 340 16" fill="none" stroke="#F59E0B" stroke-width="3" />
+
+              <!-- Área bajo curva exponencial -->
+              <path id="expArea" d="M 35 137 Q 170 134, 215 102 T 340 16 L 340 140 L 35 140 Z" fill="url(#amberGrad)" opacity="0.22" />
+
+              <defs>
+                <linearGradient id="amberGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F59E0B" />
+                  <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Marcador dinámico del año seleccionado -->
+              <line id="simCursorLine" x1="215" y1="15" x2="215" y2="140" stroke="#10B981" stroke-width="1.5" stroke-dasharray="2,2" />
+              <circle id="simCursorDot" cx="215" cy="102" r="5" fill="#F59E0B" stroke="#070B14" stroke-width="2" />
+            </svg>
+          </div>
+
+          <!-- Slider de Año y Diagnóstico Dinámico -->
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+              <span>Deslizar línea temporal (2000 – 2045):</span>
+              <span id="simHitoLabel" class="text-amber-300 font-semibold">Agentes IA & Cómputo Masivo</span>
+            </div>
+            <input id="yearSlider" type="range" min="2000" max="2045" value="2026" oninput="updateSimulator()" class="w-full accent-amber-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg" />
+            <p id="simDescription" class="text-[11px] text-slate-300 mt-2 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800 leading-snug">
+              <strong>2026 (Punto de Inflexión):</strong> La intuición lineal subestima el impacto; los rendimientos acelerados permiten razonamiento agéntico en tiempo real y síntesis científica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 8: SÍNTESIS FINAL / HOJA DE RUTA                          -->
+    <!-- ===================================================================== -->
+    <section class="slide w-full flex-col py-3" data-title="8. Síntesis Final y Hoja de Ruta">
+      <div class="mb-5 text-center max-w-3xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400 block mb-1">Conclusión Ejecutiva</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white mb-2">La Evolución del Rol Humano</h2>
+        <p class="text-sm sm:text-base text-slate-300">
+          De navegar la información en el año 2000 a co-evolucionar con sistemas cognitivos autónomos en 2026 y más allá.
+        </p>
+      </div>
+
+      <!-- Tres Etapas Evolutivas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+        <!-- Etapa 1 -->
+        <div class="card-2000 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono font-bold text-sky-400">FASE I • 2000–2015</span>
+              <span class="text-xs bg-sky-950 text-sky-300 px-2.5 py-0.5 rounded-full border border-sky-500/30">Web 1.0 / 2.0</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">1. El Prosumidor</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              El humano busca, filtra enlaces, publica en redes y opera software determinista menú por menú. Su atención es el recurso escaso que monetizan las plataformas.
+            </p>
+          </div>
+          <div class="text-xs text-sky-400 font-medium border-t border-sky-500/20 pt-3">
+            Referentes: Castells, O'Reilly, Herbert Simon
+          </div>
+        </div>
+
+        <!-- Etapa 2 -->
+        <div class="card-2026 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono font-bold text-amber-400">FASE II • 2024–2026</span>
+              <span class="text-xs bg-amber-950 text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-500/30">Era Agéntica</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">2. El Orquestador</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              El humano define objetivos, cura contexto y audita resultados mientras enjambres de agentes ejecutivos ("Software 2.0") resuelven tareas complejas de extremo a extremo.
+            </p>
+          </div>
+          <div class="text-xs text-amber-400 font-medium border-t border-amber-500/20 pt-3">
+            Referentes: Karpathy, Mollick, Suleyman, Amodei
+          </div>
+        </div>
+
+        <!-- Etapa 3 -->
+        <div class="card-emerald rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono font-bold text-emerald-400">FASE III • 2029–2045+</span>
+              <span class="text-xs bg-emerald-950 text-emerald-300 px-2.5 py-0.5 rounded-full border border-emerald-500/30">Singularidad</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">3. El Co-Evolucionador</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Integración profunda entre cognición biológica y neocórtex sintético en la nube. Las máquinas espirituales amplifican la creatividad, longevidad y conciencia humana.
+            </p>
+          </div>
+          <div class="text-xs text-emerald-400 font-medium border-t border-emerald-500/20 pt-3">
+            Referente: Ray Kurzweil (Rendimientos Acelerados)
+          </div>
+        </div>
+      </div>
+
+      <!-- Callout Final -->
+      <div class="glass-panel rounded-2xl p-5 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h4 class="text-base font-bold text-white mb-1">Imperativo Estratégico para Líderes y Organizaciones</h4>
+          <p class="text-xs sm:text-sm text-slate-300">
+            No basta con digitalizar procesos heredados del 2000: la ventaja competitiva reside en <strong>rediseñar flujos para la delegación agéntica</strong> y pensar bajo una óptica exponencial.
+          </p>
+        </div>
+        <button onclick="goToSlide(0)" class="shrink-0 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition cursor-pointer">
+          Reiniciar Presentación
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página con Controles de Navegación -->
+  <footer class="w-full max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between border-t border-slate-800/70 z-40">
+    <div class="text-xs text-slate-500 hidden sm:flex items-center gap-2">
+      <span>Teclado:</span>
+      <kbd class="px-2 py-0.5 bg-slate-900 border border-slate-700 rounded text-slate-300 font-mono">←</kbd>
+      <kbd class="px-2 py-0.5 bg-slate-900 border border-slate-700 rounded text-slate-300 font-mono">→</kbd>
+      <span>o</span>
+      <kbd class="px-2 py-0.5 bg-slate-900 border border-slate-700 rounded text-slate-300 font-mono">Espacio</kbd>
+    </div>
+
+    <!-- Indicadores de puntos (Dots) -->
+    <div id="slideDots" class="flex items-center gap-2">
+      <!-- Rellenado dinámicamente -->
+    </div>
+
+    <!-- Botones Anterior / Siguiente -->
+    <div class="flex items-center gap-2.5">
+      <button id="prevBtn" onclick="prevSlide()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Anterior</span>
+      </button>
+
+      <button id="nextBtn" onclick="nextSlide()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-amber-500 hover:from-sky-400 hover:to-amber-400 disabled:opacity-40 disabled:pointer-events-none text-slate-950 text-xs sm:text-sm font-bold transition cursor-pointer shadow-md">
+        <span>Siguiente</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Lógica Interactiva Autocontenida -->
+  <script>
+    // =========================================================================
+    // 1. DATOS DE LA MATRIZ COMPARATIVA (DIAPOSITIVA 2)
+    // =========================================================================
+    const matrixData = [
+      {
+        id: 'valor',
+        dimension: 'Propuesta de Valor',
+        era2000Title: 'Acceso, Indexación y Distribución',
+        era2000Desc: 'Conectar personas, democratizar la publicación (blogs, wikis, redes) y organizar la información mundial en enlaces.',
+        era2026Title: 'Síntesis, Razonamiento y Ejecución',
+        era2026Desc: 'Generar soluciones listas, razonar sobre problemas complejos y ejecutar flujos de trabajo de extremo a extremo.',
+        authors: 'Castells (Sociedad Red) vs. Suleyman (Síntesis de Inteligencia)'
+      },
+      {
+        id: 'interfaz',
+        dimension: 'Interfaz de Usuario',
+        era2000Title: 'Navegación Explícita y Clics',
+        era2000Desc: 'El humano busca palabras clave, filtra decenas de pestañas y opera software determinista menú por menú.',
+        era2026Title: 'Intención, Diálogo y Delegación',
+        era2026Desc: 'El usuario expresa un objetivo en lenguaje natural o multimodal; el sistema orquesta y actúa autónomamente.',
+        authors: "Tim O'Reilly & Herbert Simon vs. Ethan Mollick (Co-Intelligence)"
+      },
+      {
+        id: 'arquitectura',
+        dimension: 'Arquitectura Técnica',
+        era2000Title: 'Software 1.0 (Reglas Deterministas)',
+        era2000Desc: 'Código escrito explícitamente por humanos (if/then), bases de datos relacionales y servidores web clásicos.',
+        era2026Title: 'Software 2.0 & Sistemas Agénticos',
+        era2026Desc: 'Redes neuronales fundacionales, pesos estadísticos optimizados, memoria contextual y agentes con herramientas.',
+        authors: 'Marc Andreessen vs. Andrej Karpathy'
+      },
+      {
+        id: 'infraestructura',
+        dimension: 'Infraestructura y Cuello de Botella',
+        era2000Title: 'Ancho de Banda y Fibra Óptica',
+        era2000Desc: 'Despliegue de redes de telecomunicación, centros de datos tradicionales y transición temprana a la nube.',
+        era2026Title: 'Silicio, Cómputo y Energía',
+        era2026Desc: 'Clústeres masivos de GPUs/TPUs, disponibilidad energética a escala gigavatio y latencia de inferencia.',
+        authors: 'Carlota Pérez (Fibra 2000) vs. Dario Amodei (Centros de Cómputo)'
+      },
+      {
+        id: 'economia',
+        dimension: 'Economía y Monetización',
+        era2000Title: 'Escasez de Atención y Publicidad',
+        era2000Desc: 'Efectos de red abiertos que capturan atención humana y monetizan impresiones, clics y datos conductuales.',
+        era2026Title: 'Abundancia Cognitiva y Suscripción/Uso',
+        era2026Desc: 'Hiperescaladores y modelos open-weights que venden capacidad de razonamiento (tokens, agentes y resultados).',
+        authors: 'Shoshana Zuboff vs. Dario Amodei & Sam Altman'
+      },
+      {
+        id: 'rol',
+        dimension: 'Rol y Horizonte Humano',
+        era2000Title: 'Prosumidor (Consumidor y Creador Manual)',
+        era2000Desc: 'Usuario activo que alimenta plataformas sociales mientras permanece separado de la herramienta digital.',
+        era2026Title: 'Orquestador y Co-Evolucionador',
+        era2026Desc: 'Director que audita agentes hoy y converge con capas de neocórtex sintético hacia la Singularidad.',
+        authors: 'Web 2.0 vs. Ethan Mollick & Ray Kurzweil (1999–2045)'
+      }
+    ];
+
+    let activeDimension = 'all';
+    let expandedCards = new Set(['valor']);
+
+    function renderMatrix() {
+      const container = document.getElementById('matrixContainer');
+      if (!container) return;
+
+      const filtered = activeDimension === 'all'
+        ? matrixData
+        : matrixData.filter(item => item.id === activeDimension);
+
+      container.innerHTML = filtered.map(item => {
+        const isExpanded = expandedCards.has(item.id) || activeDimension !== 'all';
+        return `
+          <div onclick="toggleMatrixCard('${item.id}')" class="glass-panel rounded-2xl p-4 sm:p-5 border border-slate-800 hover:border-amber-500/40 transition cursor-pointer">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <!-- Nombre Dimensión -->
+              <div class="lg:w-1/5 flex items-center justify-between">
+                <span class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  ${item.dimension}
+                </span>
+                <span class="lg:hidden text-xs text-slate-400">${isExpanded ? '−' : '+'}</span>
+              </div>
+
+              <!-- Comparativa Lado a Lado -->
+              <div class="lg:w-4/5 grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="bg-sky-950/35 border border-sky-500/25 rounded-xl p-3">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400 block mb-0.5">2000+ • Ecosistema Digital</span>
+                  <div class="text-xs sm:text-sm font-semibold text-slate-100">${item.era2000Title}</div>
+                  ${isExpanded ? `<p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${item.era2000Desc}</p>` : ''}
+                </div>
+
+                <div class="bg-amber-950/30 border border-amber-500/25 rounded-xl p-3">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-0.5">2026 • Ecosistema IA</span>
+                  <div class="text-xs sm:text-sm font-semibold text-slate-100">${item.era2026Title}</div>
+                  ${isExpanded ? `<p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${item.era2026Desc}</p>` : ''}
+                </div>
+              </div>
+            </div>
+
+            ${isExpanded ? `
+              <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-emerald-400 font-mono">
+                <span>Autores clave: ${item.authors}</span>
+                <span class="text-slate-500 hidden sm:inline">Clic para contraer</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectDimension(dim) {
+      activeDimension = dim;
+      document.querySelectorAll('.dim-btn').forEach(btn => {
+        if (btn.dataset.dim === dim) {
+          btn.className = 'dim-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 transition cursor-pointer';
+        } else {
+          btn.className = 'dim-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 hover:bg-slate-800 border border-slate-700/70 transition cursor-pointer';
+        }
+      });
+      renderMatrix();
+    }
+
+    function toggleMatrixCard(id) {
+      if (activeDimension !== 'all') return;
+      if (expandedCards.has(id)) {
+        expandedCards.delete(id);
+      } else {
+        expandedCards.add(id);
+      }
+      renderMatrix();
+    }
+
+    // =========================================================================
+    // 2. SIMULADOR INTERACTIVO DE RAY KURZWEIL (DIAPOSITIVA 7)
+    // =========================================================================
+    let simMode = 'exponential';
+
+    function setSimMode(mode) {
+      simMode = mode;
+      const btnLinear = document.getElementById('btnLinearMode');
+      const btnExp = document.getElementById('btnExpMode');
+      const linearPath = document.getElementById('linearPath');
+      const expPath = document.getElementById('expPath');
+      const expArea = document.getElementById('expArea');
+
+      if (mode === 'linear') {
+        btnLinear.className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-sky-400 text-slate-950 border border-sky-300 transition cursor-pointer';
+        btnExp.className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400 transition cursor-pointer';
+        linearPath.setAttribute('stroke-width', '3.5');
+        linearPath.setAttribute('opacity', '1');
+        expPath.setAttribute('opacity', '0.35');
+        expArea.setAttribute('opacity', '0.06');
+      } else {
+        btnExp.className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-slate-950 border border-amber-400 transition cursor-pointer';
+        btnLinear.className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-sky-400 transition cursor-pointer';
+        expPath.setAttribute('opacity', '1');
+        expArea.setAttribute('opacity', '0.24');
+        linearPath.setAttribute('stroke-width', '2');
+        linearPath.setAttribute('opacity', '0.65');
+      }
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const slider = document.getElementById('yearSlider');
+      if (!slider) return;
+      const year = parseInt(slider.value, 10);
+      const t = (year - 2000) / 45; // 0 a 1
+
+      // Coordenada X en SVG (35 a 340)
+      const x = 35 + t * 305;
+
+      // Coordenada Y lineal (135 a 85) vs Exponencial (137 a 16)
+      const yLinear = 135 - t * 50;
+      const yExp = 137 - Math.pow(t, 3.1) * 121;
+      const activeY = simMode === 'linear' ? yLinear : yExp;
+
+      const cursorLine = document.getElementById('simCursorLine');
+      const cursorDot = document.getElementById('simCursorDot');
+      const yearBadge = document.getElementById('simYearBadge');
+      const hitoLabel = document.getElementById('simHitoLabel');
+      const desc = document.getElementById('simDescription');
+
+      cursorLine.setAttribute('x1', x);
+      cursorLine.setAttribute('x2', x);
+      cursorDot.setAttribute('cx', x);
+      cursorDot.setAttribute('cy', activeY);
+      cursorDot.setAttribute('fill', simMode === 'linear' ? '#38BDF8' : '#F59E0B');
+
+      yearBadge.textContent = `Año: ${year}`;
+
+      if (year < 2012) {
+        hitoLabel.textContent = 'Era Web 2.0 & Smartphones';
+        desc.innerHTML = simMode === 'linear'
+          ? `<strong>${year} (Visión Lineal):</strong> Ambas curvas parecen idénticas en la fase temprana; el progreso tecnológico se percibe gradual y predecible.`
+          : `<strong>${year} (Fase Inicial Exponencial):</strong> Como predijo Kurzweil en 1999, el crecimiento exponencial parece lento al principio antes de alcanzar el codo de la curva.`;
+      } else if (year < 2024) {
+        hitoLabel.textContent = 'Deep Learning & Transformers';
+        desc.innerHTML = simMode === 'linear'
+          ? `<strong>${year} (Visión Lineal):</strong> Se proyecta que la IA tardará décadas en dominar el lenguaje natural o la visión artificial.`
+          : `<strong>${year} (Aceleración):</strong> Ruptura de redes neuronales profundas (2012) y arquitectura Transformer (2017); la capacidad de cómputo se duplica cada pocos meses.`;
+      } else if (year <= 2029) {
+        hitoLabel.textContent = 'Agentes IA & Umbral AGI (2029)';
+        desc.innerHTML = simMode === 'linear'
+          ? `<strong>${year} (Brecha de Percepción):</strong> La intuición lineal subestima drásticamente la velocidad de adopción de agentes autónomos y síntesis científica.`
+          : `<strong>${year} (El Codo de la Curva):</strong> Hito clave de Kurzweil (2029): sistemas que igualan y superan la versatilidad cognitiva humana en múltiples dominios.`;
+      } else {
+        hitoLabel.textContent = 'Fusión Neocórtex-Nube & Singularidad (2045)';
+        desc.innerHTML = simMode === 'linear'
+          ? `<strong>${year} (Ceguera Exponencial):</strong> El modelo lineal queda completamente desfasado frente a la explosión de inteligencia sintética.`
+          : `<strong>${year} (Horizonte de la Singularidad):</strong> Convergencia entre inteligencia biológica y no biológica; expansión exponencial de la capacidad cognitiva humana.`;
+      }
+    }
+
+    // =========================================================================
+    // 3. NAVEGACIÓN DE DIAPOSITIVAS, ÍNDICE, TECLADO Y TÁCTIL
+    // =========================================================================
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+
+    function initNavigation() {
+      const tocList = document.getElementById('tocList');
+      const dotsContainer = document.getElementById('slideDots');
+
+      slides.forEach((slide, idx) => {
+        const title = slide.dataset.title || `Diapositiva ${idx + 1}`;
+
+        // Elemento en menú índice
+        const btn = document.createElement('button');
+        btn.className = 'toc-item w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800/90 hover:text-amber-300 transition flex items-center justify-between cursor-pointer';
+        btn.innerHTML = `<span class="truncate">${title}</span><span class="text-[10px] font-mono text-slate-500 ml-2">${idx + 1}</span>`;
+        btn.onclick = () => {
+          goToSlide(idx);
+          toggleTocMenu(false);
+        };
+        tocList.appendChild(btn);
+
+        // Dot indicador inferior
+        const dot = document.createElement('button');
+        dot.className = 'slide-dot h-2 rounded-full transition-all duration-300 cursor-pointer';
+        dot.setAttribute('aria-label', `Ir a ${title}`);
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+
+      updateSlideUI();
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      updateSlideUI();
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        goToSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      }
+    }
+
+    function updateSlideUI() {
+      const total = slides.length;
+      const title = slides[currentSlide].dataset.title || `Diapositiva ${currentSlide + 1}`;
+
+      // Actualizar barra de progreso
+      const progress = ((currentSlide + 1) / total) * 100;
+      document.getElementById('progressBar').style.width = `${progress}%`;
+
+      // Actualizar etiquetas de cabecera
+      document.getElementById('slideCounterBadge').textContent = `${currentSlide + 1}/${total}`;
+      document.getElementById('currentSlideTitleLabel').textContent = title.replace(/^\d+\.\s*/, '');
+
+      // Actualizar botones Anterior / Siguiente
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+      document.getElementById('nextBtn').disabled = currentSlide === total - 1;
+
+      // Actualizar dots inferiores
+      document.querySelectorAll('.slide-dot').forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.className = 'slide-dot h-2 w-7 bg-amber-400 rounded-full transition-all duration-300 cursor-pointer';
+        } else {
+          dot.className = 'slide-dot h-2 w-2 bg-slate-700 hover:bg-slate-500 rounded-full transition-all duration-300 cursor-pointer';
+        }
+      });
+
+      // Actualizar estado activo en índice
+      document.querySelectorAll('.toc-item').forEach((item, idx) => {
+        if (idx === currentSlide) {
+          item.classList.add('bg-amber-500/15', 'text-amber-300', 'border', 'border-amber-500/30');
+        } else {
+          item.classList.remove('bg-amber-500/15', 'text-amber-300', 'border', 'border-amber-500/30');
+        }
+      });
+    }
+
+    function toggleTocMenu(forceState) {
+      const menu = document.getElementById('tocMenu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    // Cerrar menú índice al hacer clic fuera
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('tocMenu');
+      const btn = document.getElementById('tocToggleBtn');
+      if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    // Modo destacar citas textuales
+    function toggleQuoteMode() {
+      document.body.classList.toggle('focus-quotes');
+      const btn = document.getElementById('quoteModeBtn');
+      const isActive = document.body.classList.contains('focus-quotes');
+      if (isActive) {
+        btn.classList.add('border-amber-400', 'bg-amber-950/50', 'text-amber-300');
+      } else {
+        btn.classList.remove('border-amber-400', 'bg-amber-950/50', 'text-amber-300');
+      }
+    }
+
+    // Pantalla completa para proyección
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Navegación por teclado (Izquierda, Derecha, Espacio)
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Escape') {
+        toggleTocMenu(false);
+      }
+    });
+
+    // Navegación táctil (Swipe horizontal en móvil/tablet)
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Inicialización al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMatrix();
+      initNavigation();
+      updateSimulator();
+    });
+  </script>
+</body>
+</html>

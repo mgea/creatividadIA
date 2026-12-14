@@ -1,4 +1,11 @@
-# CRIAv Creatividad e Innovación Audiovisual-B 
+---
+title: Inicio
+layout: home 
+nav_order: 1 
+---
+
+
+# Creatividad e Innovación Audiovisual-B  (C)
 
 Facultad de Comunicación y Documentación -  Universidad de Granada
 
@@ -6,18 +13,14 @@ Facultad de Comunicación y Documentación -  Universidad de Granada
 
 ![CRIAV Logo](CRIAV_logoBN.png)
 
-Estas en repo: https://github.com/mgea/criav
+Estas en repo: [https://github.com/mgea/creatividadIA](https://github.com/mgea/creatividadIA)
 
 Bienvenido al repositorio principal de [**Creatividad e Innovación Audiovisual-B**](https://www.ugr.es/estudiantes/grados/grado-comunicacion-audiovisual/creacion-difusion-nuevos-contenidos-audiovis). 
 Esta asignatura está diseñada para que su contenido así como los resultados de las prácticas estén 
 adaptado a la Web usando la filosofia de conocimiento abierto y repositorios en Github. 
 
 
-En este espacio podrás acceder a los contenidos de la asignatura en formato **wiki** 
-y a otros repositorios de apoyo para la realización de las prácticas. La wiki https://github.com/mgea/CRIAv/wiki es 
-una parte de este repositorio a la que se puede acceder desde el menú superior o bien desde los enlaces 
-que se dejan a continuación
-
+En este espacio podrás acceder a los contenidos de la asignatura en formato **web con Jekyll** 
 
 
 
@@ -28,12 +31,12 @@ que se dejan a continuación
 * [Planning actualizado de parte 1B](_Planning.md)
 
 
-#### 2 Contenidos de teoría 
+#### 2 Contenidos:  
 
-Este es el material de apoyo (permanente) para el contenido de la asignatura. Está diseñado como una **wiki**
-EL enlace al contenido se tiene en este enlace: https://github.com/mgea/CRIAv/wiki
+* [Contenido parte B](https://github.com/mgea/CRIAv/wiki) 
+* [Prácticas](./practicas/readme.md)
+* [Software](.)
 
-* [Apuntes contenido asignatura](https://github.com/mgea/CRIAv/wiki)  (wiki)
 
 
 #### 3 Herramientas y Software de apoyo 
@@ -43,31 +46,14 @@ EL enlace al contenido se tiene en este enlace: https://github.com/mgea/CRIAv/wi
 
  
 
-
-
-#### 4 Contenido de Prácticas 
-
-* [Prácticas](./practicas/readme.md)
-
-
-
 #### 4 Repositorios de ayuda para realizar prácticas
 
 * [Storytelling HALL OF FAME](https://github.com/mgea/storytelling) (Proyectos seleccionados de estudiantes de diferente ediciones) 
-
 * [Plantilla proyecto](https://github.com/mgea/my_storytelling) (repositorio "my_storytelling" de plantilla para crear los proyecto de prácticas de Storytelling) 
 
-* [Prácticas](https://github.com/mgea/CRIAv/tree/main/practicas) (descripción actualizada de las prácticas del curso) 
-
-<br>
 
 
 
-
-
-## Herramientas de creación de contenidos
-
-<br>
 
 
 
@@ -76,5 +62,5 @@ EL enlace al contenido se tiene en este enlace: https://github.com/mgea/CRIAv/wi
 
 [Facultad de Comunicación y Documentación](https://fcd.ugr.es/)
 
-CCBYNCSA M. Gea, 2025
+CCBYNCSA M. Gea, 2026
 
