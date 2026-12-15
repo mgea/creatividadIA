@@ -139,7 +139,7 @@ Modelo práctico para estructurar la arquitectura de un proyecto multiplataforma
 
 Desarrollada por **Robert Pratten** (y materializada en herramientas como [Conducttr](https://www.conducttr.com/)), es una metodología de diseño para **narrativas transmedia participativas** que concibe la historia como un sistema dinámico reactivo: en lugar de un guión rígido, el creador define **personajes, reglas de comportamiento, disparadores (*triggers*) y canales**, permitiendo que el relato evolucione automáticamente según las interacciones de la audiencia en redes sociales, llamadas, correos o geolocalización.
 
-* Presentación metodológica: [Active Story System v1.0 (SlideShare)](https://www.slideshare.net/ZenFilms/active-story-system-v10) | [Artículo de referencia](http://www.tstoryteller.com/active-story-system-a-design-methodology-for-participatory-transmedia-storytelling)
+* Presentación metodológica: [Active Story System v1.0 (SlideShare)](https://www.slideshare.net/ZenFilms/active-story-system-v10) / [Artículo de referencia](http://www.tstoryteller.com/active-story-system-a-design-methodology-for-participatory-transmedia-storytelling)
 
 ### C. La Biblia Transmedia (Gary Hayes, 2011)
 

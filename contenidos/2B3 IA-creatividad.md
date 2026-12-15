@@ -107,6 +107,10 @@ Las interfaces creativas han evolucionado en estrecha relación con las posibili
 
 ![evolución](./../imgs/evolucion interfaces.jpg)
 
+> *fig: evolución interfaces creativas (autor: Miguel Gea, nano bannana 3, 2026)*
+
+
+
 A comienzos del siglo XXI, el desarrollo del **código generativo y el** ***creative coding*** abrió otra vía de exploración. Herramientas como Processing (Reas & Fry, 2007) u openFrameworks permitieron a artistas y diseñadores construir sus propios sistemas de creación mediante instrucciones programadas. En lugar de dibujar una imagen determinada, el creador definía reglas, parámetros y comportamientos capaces de producir múltiples variaciones visuales. El proceso creativo se desplazaba así desde la manipulación directa de formas hacia el diseño de los sistemas que las generan. (Ver en [Arte Generativo](./3B1%20arte-digital.html))
 
 El paso de los lenguajes programados al lenguaje natural no supone la desaparición de una forma creativa basada en código, sino la incorporación de una capa de mayor abstracción lingüística. Si en la programación convencional las instrucciones deben ajustarse a una sintaxis y una semántica definida, en el *prompt*, por el contrario, se pueden formular instrucciones mediante expresiones lingüísticas abiertas. El lenguaje natural permite comunicar **intenciones creativas sin describir todas las operaciones necesarias para realizarlas**.
