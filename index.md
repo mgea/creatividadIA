@@ -34,12 +34,12 @@ En este espacio podrás acceder a los contenidos de la asignatura en formato **w
 #### 2 Contenidos:  
 
 * [Contenido parte B](./contenidos/contenidos.html) 
+
 * [Prácticas](./practicas/Practicas.html)
+
 * [Software](./software/Software.html)
 
-:octocat: 
-
-:octocat:
+  
 
 #### 3 Herramientas y Software de apoyo 
 
@@ -57,13 +57,9 @@ En este espacio podrás acceder a los contenidos de la asignatura en formato **w
 
 
 
-
-
-
-
 ### Updates
 
-* Los cambios del repositorio están 
+* Los cambios del repositorio están en [changelog](changelog.md)
 
 
 

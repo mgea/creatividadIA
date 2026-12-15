@@ -1504,34 +1504,48 @@
     
     "relUrl": "/autores/Zygmunt%20Bauman.html"
   },"215": {
+    "doc": "Changelog",
+    "title": "Changelog",
+    "content": "Creatividad e Innovación Audiovisual-B . Facultad de Comunicación y Documentación - Universidad de Granada . repo: https://github.com/mgea/creatividadIA . CCBYNCSA Miguel Gea, 2018-27 . ",
+    "url": "/creatividadIA/changelog.html",
+    
+    "relUrl": "/changelog.html"
+  },"216": {
+    "doc": "Changelog",
+    "title": "Registro de Cambios (Changelog)",
+    "content": "Todos los cambios notables de este proyecto se documentarán en este archivo. 2018/19 (v.0.1) . Creación (cambios mayores) . | Asignatura 2017/18 1ª edición de Creación y Difusión de Nuevos Contenidos Audiovisuales. | Creación del repositorio de la asignatura: https://github.com/mgea/CRIAV | Plantilla de proyecto de grupo: https://github.com/mgea/my_storytelling/ | Creación del repositorio de proyectos de estudiantes: https://github.com/mgea/storytelling | . 2029/20 (v.0.2) . Creación (cambios mayores) . | Presentación interactiva de la asignatura con reveal.js: https://github.com/mgea/cdncav . :octocat: . | . 2022/23 (v.0.3) . | Presentación interactiva de la asignatura 2023 | Plantilla de proyecto de grupo usando docsify -&gt; https://mgea.github.io/my_storytelling/#/ | . 2025/26 12-15 (v.1.0) . Modificado 2025-01-15 (cambios mayores) . | Cambio nombre asignatura a Creación e Innovación Audiovisual. | Edición 2024/25 y 25/26 con repositorio en este branch: https://github.com/mgea/creatividadIA/tree/2026 . | Cambio en prácticas 2B (de banner a teasers en Figma/Penpot) . | . 2026/27 (v.2.0) . Añadido 2026-12-15 (cambios mayores) . | contenidos de la asignatura actualizados en formato web con Jekyll usando Just the Doc . | https://mgea.github.io/creatividadIA/contenidos/Contenidos.html | . | Creación de repositorio de proyecto de grupo con TSB - Transmedia Story Builder / :octocat: | Creación del repositorio personal Profile Card / :octocat: . | Comprender estilos con https://github.com/mgea/UI_Cards | . | Planning actualizado de parte 1B | . Modificaciones 2026-12-15 . | Repositorio de presentacion de la asignatura - cambiado de https://github.com/mgea/CDNCAv a https://github.com/mgea/play_creatividadIA (asociado a repositorio local) | . Recursos . | reveal.js (2020) | docsify (2024) | Just the Doc (2027) | . Creatividad e Innovación Audiovisual / Guía estudios . Facultad de Comunicación y Documentación . CCBYNCSA M. Gea, 2027 . ",
+    "url": "/creatividadIA/changelog.html#registro-de-cambios-changelog",
+    
+    "relUrl": "/changelog.html#registro-de-cambios-changelog"
+  },"217": {
     "doc": "Inicio",
     "title": "Creatividad e Innovación Audiovisual-B  (C)",
-    "content": "Facultad de Comunicación y Documentación - Universidad de Granada . Estas en repo: https://github.com/mgea/creatividadIA . Bienvenido al repositorio principal de Creatividad e Innovación Audiovisual-B. Esta asignatura está diseñada para que su contenido así como los resultados de las prácticas estén adaptado a la Web usando la filosofia de conocimiento abierto y repositorios en Github. En este espacio podrás acceder a los contenidos de la asignatura en formato web con Jekyll . 1 Materiales de apoyo. Enlaces a: . | Presentación interactiva de Asignatura . | Planning actualizado de parte 1B . | . 2 Contenidos: . | Contenido parte B | Prácticas | Software | . :octocat: . :octocat: . 3 Herramientas y Software de apoyo . | TSB - Transmedia Story Builder / :octocat: | UI - Style Cards / :octocat: | UI - Personal Profile Card launcher / :octocat: | . 4 Repositorios de ayuda para realizar prácticas . | Storytelling HALL OF FAME (Proyectos seleccionados de estudiantes de diferente ediciones) | Como repositorio personal crearemos un fork de UI Proflie Card | Como repositorio del proyecto del grupo crearemos un fork de TSB - Transmedia Story Builder | . Updates . | Los cambios del repositorio están | . Creatividad e Innovación Audiovisual / Guía estudios . Facultad de Comunicación y Documentación . CCBYNCSA M. Gea, 2027 . ",
+    "content": "Facultad de Comunicación y Documentación - Universidad de Granada . Estas en repo: https://github.com/mgea/creatividadIA . Bienvenido al repositorio principal de Creatividad e Innovación Audiovisual-B. Esta asignatura está diseñada para que su contenido así como los resultados de las prácticas estén adaptado a la Web usando la filosofia de conocimiento abierto y repositorios en Github. En este espacio podrás acceder a los contenidos de la asignatura en formato web con Jekyll . 1 Materiales de apoyo. Enlaces a: . | Presentación interactiva de Asignatura . | Planning actualizado de parte 1B . | . 2 Contenidos: . | Contenido parte B . | Prácticas . | Software . | . 3 Herramientas y Software de apoyo . | TSB - Transmedia Story Builder / :octocat: | UI - Style Cards / :octocat: | UI - Personal Profile Card launcher / :octocat: | . 4 Repositorios de ayuda para realizar prácticas . | Storytelling HALL OF FAME (Proyectos seleccionados de estudiantes de diferente ediciones) | Como repositorio personal crearemos un fork de UI Proflie Card | Como repositorio del proyecto del grupo crearemos un fork de TSB - Transmedia Story Builder | . Updates . | Los cambios del repositorio están en changelog | . Creatividad e Innovación Audiovisual / Guía estudios . Facultad de Comunicación y Documentación . CCBYNCSA M. Gea, 2027 . ",
     "url": "/creatividadIA/#creatividad-e-innovaci%C3%B3n-audiovisual-b--c",
     
     "relUrl": "/#creatividad-e-innovación-audiovisual-b--c"
-  },"216": {
+  },"218": {
     "doc": "Inicio",
     "title": "Inicio",
     "content": " ",
     "url": "/creatividadIA/",
     
     "relUrl": "/"
-  },"217": {
+  },"219": {
     "doc": "Otros",
     "title": "Alessandro D’Amico",
     "content": ". El software es el mensaje - Alessandro D’Amico (2014) . Manovich nos invita a mirar más allá del software y examinar las consecuencias culturales de los algoritmos y las aplicaciones de este” (Manovich, 2013), aunque sin embargo podemos dar un paso más y parafraseando a Marshall McLuhan, se podría decir que “El Software es el Mensaje (D’Amico, 2014) . Retomando las tesis centrales de Lev Manovich en El software toma el mando (2013): la idea de que el software no es una capa neutra que se limita a ejecutar órdenes, sino una infraestructura cultural que define qué es posible representar, procesar y, en última instancia, conocer en un ecosistema cada vez más automatizado por algoritmos e inteligencia artificial. Si Marshall McLuhan afirmó que “el medio es el mensaje”, hoy, siguiendo a autores como Alessandro D’Amico (2014), podríamos reformular esta idea y afirmar que el software es el mensaje. No solo transporta contenidos, sino que estructura de forma invisible nuestro marco cognitivo. Puntos Clave del Análisis de D’Amico sobre Manovich . | 1. La Invisibilidad del Software D’Amico destaca que, para Manovich, el software es una capa invisible pero omnipresente. Mientras que antes podíamos distinguir claramente entre una radio, una cámara o una imprenta, hoy todo es procesado por el mismo “metamedio”. El software no es solo una herramienta, es la estructura misma de la cultura actual. | 2. Superación de McLuhan Si McLuhan decía que el medio moldea nuestra percepción, Manovich añade que es el software el que decide qué vemos y cómo lo vemos. | Transcodificación: El artículo refuerza que la realidad se ha vuelto “programable”. | La Interfaz como Filtro: No consumimos “datos puros”, sino datos mediados por una interfaz de software que determina nuestras acciones (clics, swipes, scrolls). | 3. El Software como Lenguaje Universal La importancia de esta cita radica en que establece al software como el lenguaje común de todas las industrias culturales. Ya no importa si eres arquitecto, cineasta o diseñador; todos habitan el mismo ecosistema de software (Adobe, CAD, algoritmos de redes sociales). | . D’Amico, A. (2014). Lev Manovich: “El software es el mensaje”. Revista Anfibia. http://www.revistaanfibia.com/ensayo/lev-manovich-el-software-es-el-mensaje/ https://culturalmentedigitales.wordpress.com/2024/02/15/el-software-es-el-mensaje/ . ",
     "url": "/creatividadIA/autores/otros.html#alessandro-damico",
     
     "relUrl": "/autores/otros.html#alessandro-damico"
-  },"218": {
+  },"220": {
     "doc": "Otros",
     "title": "Javier Moreno",
     "content": ". Javier Moreno se pregunta cómo el “mundo real” acabó convertido en big data:  . “el ser humano convertido en un simple interfaz/transmisor de la comunicación digital. Una mina extractiva, a cielo abierto, de la que ir barrenando hasta su inexistencia, o lo que es lo mismo: su total transparencia. Las redes sociales ejercen de confesores, quieren saber qué estamos pensando (Facebook), qué está pasando (Twitter), qué estás haciendo (Instagram, y dímelo con imágenes), ¿sobré que quieres hablar? (nos demanda LinkedIn). Asimismo el Big Data, bien puede reemplazar a la ontología; en su manejo de los datos y la estadística, para lograr deducciones muy probables”_ (Moreno, 2022) . Moreno, J. (2022). El hombre transparente: cómo el “mundo real” acabó convertido en big data. Akal. ",
     "url": "/creatividadIA/autores/otros.html#javier-moreno",
     
     "relUrl": "/autores/otros.html#javier-moreno"
-  },"219": {
+  },"221": {
     "doc": "Otros",
     "title": "Otros",
     "content": "Autores relevantes dentro de la Cultura Digital y la Creatividad de los Medios . ",
