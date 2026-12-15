@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.2 Digital Storytelling — Presentación Interactiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #0f172a;
+      --bg-slide: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Barra superior de controles */
+    header {
+      height: 56px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      color: #f8fafc;
+      border-bottom: 1px solid #334155;
+      font-size: 0.875rem;
+      z-index: 20;
+    }
+
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span.badge {
+      background: var(--accent);
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button.btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.825rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.btn:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    button.btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    button.btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    button.btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Contenedor principal de la diapositiva */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-frame {
+      width: 100%;
+      max-width: 1240px;
+      height: 100%;
+      max-height: 700px;
+      background: var(--bg-slide);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Columna izquierda: Contenido */
+    .slide-content {
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .slide-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .slide-counter {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    h1.slide-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.9rem;
+      line-height: 1.18;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    p.slide-subtitle {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    blockquote.slide-quote {
+      border-left: 3px solid var(--accent);
+      background: #f8fafc;
+      padding: 11px 15px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: #334155;
+      margin-bottom: 18px;
+      line-height: 1.48;
+    }
+
+    ul.slide-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    ul.slide-points li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: #1e293b;
+    }
+
+    ul.slide-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Enlaces de la diapositiva */
+    .slide-links-section {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .links-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 9px;
+      display: block;
+    }
+
+    .links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    a.resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      padding: 5px 11px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    a.resource-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Columna derecha: Imagen ajustada al frame + botón ampliar */
+    .slide-visual {
+      position: relative;
+      background: #f8fafc;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .visual-stage {
+      flex: 1;
+      min-height: 0;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: zoom-in;
+      background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+    }
+
+    .visual-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .visual-stage:hover img {
+      transform: scale(1.018);
+      box-shadow: 0 18px 32px -6px rgba(15, 23, 42, 0.18);
+    }
+
+    .zoom-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      pointer-events: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .visual-stage:hover .zoom-badge {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .visual-caption {
+      flex-shrink: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 14px 24px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Lightbox de ampliación de imagen */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 28px;
+      cursor: zoom-out;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-toolbar {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      gap: 10px;
+      z-index: 102;
+    }
+
+    .lightbox-content {
+      max-width: 94vw;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+
+    .lightbox-content img {
+      max-width: 92vw;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      text-align: center;
+      max-width: 760px;
+      line-height: 1.45;
+    }
+
+    /* Barra de progreso inferior */
+    footer {
+      height: 44px;
+      background: #1e293b;
+      border-top: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px;
+    }
+
+    .dot {
+      width: 28px;
+      height: 6px;
+      border-radius: 999px;
+      background: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      width: 48px;
+    }
+
+    /* Modal Editor JSON en vivo */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 24px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #1e293b;
+      color: #f8fafc;
+      width: 100%;
+      max-width: 860px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      max-height: 85vh;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    textarea#json-editor {
+      width: 100%;
+      height: 420px;
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #json-status {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 900px) {
+      .slide-frame {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 260px;
+        max-height: none;
+      }
+      .slide-content {
+        padding: 24px;
+      }
+      .slide-visual {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      h1.slide-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="badge">Bloque 2B</span>
+      <span>2.2 Digital Storytelling: Narrativas Interactivas y Multimedia</span>
+    </div>
+    <div class="controls">
+      <button class="btn" id="btn-edit-json" title="Editar estructura JSON de diapositivas, imágenes y enlaces">
+        ⚙️ Editar JSON
+      </button>
+      <button class="btn" id="btn-prev">← Anterior</button>
+      <button class="btn btn-primary" id="btn-next">Siguiente →</button>
+    </div>
+  </header>
+
+  <main id="stage"></main>
+
+  <footer id="pagination"></footer>
+
+  <!-- Lightbox para ampliar la imagen al hacer clic -->
+  <div class="lightbox-overlay" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <div class="lightbox-toolbar">
+      <button class="btn" id="btn-close-lightbox">✕ Cerrar (Esc)</button>
+    </div>
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Modal para editar fácilmente el JSON interno -->
+  <div class="modal-overlay" id="json-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Estructura JSON de la Presentación (Editable en vivo)</h3>
+        <button class="btn" id="btn-close-modal">✕ Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.82rem; color: #cbd5e1;">
+          Modifica cualquier diapositiva, URL de imagen o enlace y pulsa <strong>Aplicar cambios</strong> para actualizar la presentación al instante.
+        </p>
+        <textarea id="json-editor" spellcheck="false"></textarea>
+      </div>
+      <div class="modal-footer">
+        <span id="json-status">Formato JSON válido</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="btn-download-json">⬇️ Descargar JSON</button>
+          <button class="btn btn-primary" id="btn-apply-json">✓ Aplicar cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ESTRUCTURA JSON INTERNA FÁCILMENTE EDITABLE
+       Cada objeto representa una diapositiva con su imagen y lista de enlaces
+       ===================================================================== -->
+  <script id="slides-data" type="application/json">
+  {
+    "tituloPresentacion": "2.2 Digital Storytelling",
+    "diapositivas": [
+      {
+        "id": 1,
+        "categoria": "01 · Concepto Fundamental",
+        "titulo": "¿Qué es el Digital Storytelling?",
+        "subtitulo": "El arte de contar historias conectando emocionalmente con la audiencia mediante relatos multimedia donde el usuario influye en tiempo real.",
+        "cita": "«Interactive Storytelling systems are not 'Games with Stories', but instead should be regarded as interactive simulations of human emotional processes.» — Chris Crawford (2005)",
+        "puntos": [
+          "2013: Declarado por The New York Times como el año del storytelling interactivo.",
+          "Evolución en tiempo real (Porteous, Cavazza & Charles, 2010): La trama responde al usuario.",
+          "Experiencia participativa (Marie-Laure Ryan, 2001): Modalidad exploratoria vs. inmersiva.",
+          "Factores críticos: Usabilidad de la interfaz y engagement (curiosidad + motivación)."
+        ],
+        "imagen": {
+          "url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Narrativa digital interactiva en dispositivos multimedia",
+          "pie": "Del relato lineal a los sistemas interactivos donde la audiencia participa en la historia."
+        },
+        "enlaces": [
+          { "texto": "NYTimes: Year in Interactive Storytelling", "url": "https://www.nytimes.com/newsgraphics/2013/12/30/year-in-interactive-storytelling/" },
+          { "texto": "Curso Pixar Storytelling (Khan Academy)", "url": "https://www.khanacademy.org/computing/pixar/storytelling/we-are-all-storytellers/v/storytelling-introb" }
+        ]
+      },
+      {
+        "id": 2,
+        "categoria": "02 · Arquitectura y Diseño",
+        "titulo": "Anatomía y la Paradoja Narrativa",
+        "subtitulo": "Todo sistema de narrativa interactiva combina un motor lógico con el equilibrio entre la visión del autor y la autonomía del espectador.",
+        "cita": "«El creador debe construir un 'patio de juegos' (game playground) con límites invisibles donde el usuario sienta libertad sin romper la lógica dramática.» — Carolyn Handler Miller (2014)",
+        "puntos": [
+          "Story vs. Storytelling Engine: Personajes y arco dramático gestionados por un motor de reglas.",
+          "Narración no lineal: Bifurcaciones, puntos de giro y múltiples recorridos de lectura.",
+          "Paradoja narrativa (Miller, 2014): Tensión entre control autoral y libertad del jugador.",
+          "Solución de diseño: Límites invisibles que guían la experiencia sin frustrar la agencia."
+        ],
+        "imagen": {
+          "url": "https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Esquema visual de planificación y estructura narrativa ramificada",
+          "pie": "La paradoja narrativa: diseñar un patio de juegos coherente con libertad percibida."
+        },
+        "enlaces": [
+          { "texto": "Recursos de Storytelling (M. Gea)", "url": "https://mgea.github.io/PeriodismoMultimedia/content/resources/storytelling.html" }
+        ]
+      },
+      {
+        "id": 3,
+        "categoria": "03 · Vídeo Interactivo (Pioneros)",
+        "titulo": "De Kinoautomat (1967) a Eko Studio",
+        "subtitulo": "El vídeo ramificado permite al espectador elegir entre distintas opciones en momentos clave mientras la acción transcurre.",
+        "cita": "«En Kinoautomat, el público votaba con botones rojo y verde en 5 puntos de giro, pero todas las rutas convergían en un edificio en llamas.» — Radúz Činčera (1967)",
+        "puntos": [
+          "Kinoautomat (Expo Montreal, 1967): Primer cine interactivo con votación presencial en sala.",
+          "Interlude / Eko Studio: Plataforma web pionera en vídeo ramificado sin cortes de carga.",
+          "Thinking 22: Narrativa audiovisual interactiva construida con decisiones en tiempo real.",
+          "Bob Dylan — Like a Rolling Stone: Videoclip interactivo con 16 canales televisivos sincronizados."
+        ],
+        "imagen": {
+          "url": "http://www.medienkunstnetz.de/assets/img/data/710/bild.jpg",
+          "alt": "Fotografía histórica de Kinoautomat en la Expo 1967 de Montreal",
+          "pie": "Kinoautomat (Radúz Činčera, 1967): el primer experimento de cine interactivo."
+        },
+        "enlaces": [
+          { "texto": "Ficha Kinoautomat (Monoskop)", "url": "https://monoskop.org/Kinoautomat" },
+          { "texto": "Vídeo Kinoautomat (YouTube)", "url": "https://www.youtube.com/watch?v=B1guIujgzAI" },
+          { "texto": "Eko Studio (MIT Docubase)", "url": "https://docubase.mit.edu/tools/eko/" },
+          { "texto": "Videoclip interactivo Bob Dylan", "url": "https://video.bobdylan.com/" }
+        ]
+      },
+      {
+        "id": 4,
+        "categoria": "04 · Cine Ramificado Comercial",
+        "titulo": "Black Mirror: Bandersnatch (2018)",
+        "subtitulo": "La apuesta interactiva de Netflix lleva las estructuras de decisión binaria al cine comercial de gran audiencia.",
+        "cita": "«Un joven programador en 1984 intenta adaptar una novela de fantasía ramificada a un videojuego mientras el espectador decide su destino.»",
+        "puntos": [
+          "Estructura ramificada compleja: Múltiples bifurcaciones que desembocan en 5 finales principales.",
+          "Duración variable: Entre 45 y 120 minutos según las elecciones tomadas por el espectador.",
+          "Metanarrativa: La propia película reflexiona sobre el libre albedrío y el control del espectador.",
+          "Compatibilidad: Versión lineal de 90 minutos en dispositivos sin soporte interactivo."
+        ],
+        "imagen": {
+          "url": "https://www.sopitas.com/wp-content/uploads/2019/01/diagrama-bandersnatch-1.jpg",
+          "alt": "Diagrama completo de decisiones y finales de Black Mirror: Bandersnatch",
+          "pie": "Mapa de bifurcaciones y finales posibles de Black Mirror: Bandersnatch (haz clic para ampliar)."
+        },
+        "enlaces": [
+          { "texto": "Ver en Netflix", "url": "https://www.netflix.com/es/title/80988062" },
+          { "texto": "Todos los finales explicados (Vulture)", "url": "https://www.vulture.com/2018/12/black-mirror-bandersnatch-all-endings-explained.html" }
+        ]
+      },
+      {
+        "id": 5,
+        "categoria": "05 · No Ficción y Periodismo",
+        "titulo": "i-Docs y Long-Form Storytelling",
+        "subtitulo": "El documental interactivo y el periodismo multimedia de largo formato combinan vídeo, mapas, datos y scrollytelling inmersivo.",
+        "cita": "«Sandra Gaudenzi (2013) clasifica los i-docs según su interactividad (semi-cerrada, semi-abierta y abierta) y sus modos: hipertextual, conversacional, experiencial y participativo.»",
+        "puntos": [
+          "Last Hijack Interactive (2015): Digital Emmy Award; retrata la piratería en Somalia desde varios ángulos.",
+          "Long-Form Journalism (1.000–20.000 palabras): Lectura secuenciada por capítulos mediante scroll.",
+          "The Waypoint (The Washington Post, 2017): Reportaje HTML5 premiado sobre refugiados en Lesbos.",
+          "Plataformas como The Atavist y NYT Magazine consolidaron el reportaje multimedia de calidad."
+        ],
+        "imagen": {
+          "url": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Periodismo multimedia y reportajes interactivos en pantalla",
+          "pie": "Scrollytelling y documentales interactivos: integración de texto, vídeo y visualización de datos."
+        },
+        "enlaces": [
+          { "texto": "Last Hijack Interactive", "url": "http://lasthijack.submarinechannel.com/" },
+          { "texto": "The Waypoint (Washington Post)", "url": "https://www.washingtonpost.com/graphics/world/lesbos/" },
+          { "texto": "David Carr: Long-Form Journalism (NYT)", "url": "https://www.nytimes.com/2011/03/28/business/media/28carr.html" },
+          { "texto": "The Atavist", "url": "https://atavist.com/" }
+        ]
+      },
+      {
+        "id": 6,
+        "categoria": "06 · Ficción y Herramientas",
+        "titulo": "Interactive Fiction, Novelas Visuales y Motores",
+        "subtitulo": "Desde las aventuras conversacionales clásicas hasta los motores open source actuales para crear historias no lineales.",
+        "cita": "«De Dragon's Lair (1983) y Zork (1977) a Twine y Ren'Py: el texto, la imagen y el código al servicio de la narrativa ramificada.»",
+        "puntos": [
+          "Interactive Fiction (IF): Parser-based (comandos de texto como Zork) vs. Choice-based (hipertexto).",
+          "Novelas Visuales: Muy populares en Japón; combinan ilustración, audio y diálogos con múltiples finales.",
+          "Twine y Arcweave: Creación visual de historias hipertextuales y guiones ramificados colaborativos.",
+          "Ren'Py: Motor open source basado en Python para desarrollar novelas visuales multiplataforma."
+        ],
+        "imagen": {
+          "url": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Estética retro de videojuegos y ficción interactiva",
+          "pie": "De los clásicos arcades y aventuras de texto a los motores modernos como Twine y Ren'Py."
+        },
+        "enlaces": [
+          { "texto": "Twine (Open Source)", "url": "https://twinery.org/" },
+          { "texto": "Ren'Py Visual Novel Engine", "url": "https://www.renpy.org/" },
+          { "texto": "Arcweave", "url": "https://arcweave.com/" },
+          { "texto": "Concurso anual IFComp", "url": "https://ifcomp.org/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    const rawScript = document.getElementById('slides-data');
+    let presentationData = JSON.parse(rawScript.textContent);
+    let currentIndex = 0;
+
+    const stageEl = document.getElementById('stage');
+    const paginationEl = document.getElementById('pagination');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    // Lightbox elementos
+    const lightboxEl = document.getElementById('image-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(url, alt, caption) {
+      if (!url) return;
+      lightboxImg.src = url;
+      lightboxImg.alt = alt || '';
+      lightboxCaption.textContent = caption || alt || '';
+      lightboxEl.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    lightboxEl.addEventListener('click', closeLightbox);
+    document.getElementById('btn-close-lightbox').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeLightbox();
+    });
+
+    // Renderizar diapositiva actual
+    function renderSlide(index) {
+      const slides = presentationData.diapositivas;
+      if (!slides || slides.length === 0) return;
+
+      currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+      const slide = slides[currentIndex];
+
+      const pointsHtml = (slide.puntos || [])
+        .map(p => `<li>${escapeHtml(p)}</li>`)
+        .join('');
+
+      const linksHtml = (slide.enlaces || [])
+        .map(link => `
+          <a class="resource-link" href="${escapeAttr(link.url)}" target="_blank" rel="noopener noreferrer">
+            <span>↗</span> ${escapeHtml(link.texto)}
+          </a>
+        `)
+        .join('');
+
+      const imgUrl = slide.imagen?.url || '';
+      const imgAlt = slide.imagen?.alt || slide.titulo;
+      const imgPie = slide.imagen?.pie || '';
+
+      stageEl.innerHTML = `
+        <article class="slide-frame">
+          <div class="slide-content">
+            <div>
+              <div class="slide-meta">
+                <span class="slide-kicker">${escapeHtml(slide.categoria || '')}</span>
+                <span class="slide-counter">Diapositiva ${currentIndex + 1} de ${slides.length}</span>
+              </div>
+              <h1 class="slide-title">${escapeHtml(slide.titulo)}</h1>
+              <p class="slide-subtitle">${escapeHtml(slide.subtitulo || '')}</p>
+              ${slide.cita ? `<blockquote class="slide-quote">${escapeHtml(slide.cita)}</blockquote>` : ''}
+              <ul class="slide-points">${pointsHtml}</ul>
+            </div>
+
+            ${linksHtml ? `
+              <div class="slide-links-section">
+                <span class="links-label">Recursos y enlaces clave</span>
+                <div class="links-grid">${linksHtml}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="slide-visual">
+            <div class="visual-stage" id="visual-trigger" title="Haz clic para ampliar la imagen">
+              <span class="zoom-badge">🔍 Clic para ampliar</span>
+              <img src="${escapeAttr(imgUrl)}" alt="${escapeAttr(imgAlt)}" />
+            </div>
+            ${imgPie ? `<div class="visual-caption"><span>${escapeHtml(imgPie)}</span></div>` : ''}
+          </div>
+        </article>
+      `;
+
+      // Evento para ampliar imagen al hacer clic
+      const visualTrigger = document.getElementById('visual-trigger');
+      if (visualTrigger) {
+        visualTrigger.addEventListener('click', () => openLightbox(imgUrl, imgAlt, imgPie));
+      }
+
+      // Actualizar botones y paginación
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === slides.length - 1;
+
+      paginationEl.innerHTML = slides
+        .map((_, idx) => `
+          <button
+            class="dot ${idx === currentIndex ? 'active' : ''}"
+            aria-label="Ir a diapositiva ${idx + 1}"
+            onclick="renderSlide(${idx})">
+          </button>
+        `)
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, '&quot;');
+    }
+
+    // Navegación con botones y teclado
+    btnPrev.addEventListener('click', () => renderSlide(currentIndex - 1));
+    btnNext.addEventListener('click', () => renderSlide(currentIndex + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (lightboxEl.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+      if (document.getElementById('json-modal').classList.contains('open')) {
+        if (e.key === 'Escape') document.getElementById('json-modal').classList.remove('open');
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') renderSlide(currentIndex + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') renderSlide(currentIndex - 1);
+    });
+
+    // Lógica del editor JSON en vivo
+    const modal = document.getElementById('json-modal');
+    const jsonEditor = document.getElementById('json-editor');
+    const jsonStatus = document.getElementById('json-status');
+
+    document.getElementById('btn-edit-json').addEventListener('click', () => {
+      jsonEditor.value = JSON.stringify(presentationData, null, 2);
+      jsonStatus.textContent = 'Listo para editar';
+      jsonStatus.style.color = '#94a3b8';
+      modal.classList.add('open');
+    });
+
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    document.getElementById('btn-apply-json').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(jsonEditor.value);
+        if (!Array.isArray(parsed.diapositivas)) {
+          throw new Error('El JSON debe contener un array "diapositivas".');
+        }
+        presentationData = parsed;
+        rawScript.textContent = JSON.stringify(parsed, null, 2);
+        renderSlide(0);
+        modal.classList.remove('open');
+      } catch (err) {
+        jsonStatus.textContent = 'Error de sintaxis JSON: ' + err.message;
+        jsonStatus.style.color = '#f87171';
+      }
+    });
+
+    document.getElementById('btn-download-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(presentationData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'diapositivas_digital_storytelling.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Inicializar
+    renderSlide(0);
+  </script>
+</body>
+</html>

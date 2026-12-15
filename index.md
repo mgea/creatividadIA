@@ -28,16 +28,18 @@ En este espacio podrás acceder a los contenidos de la asignatura en formato **w
 
 * [Presentación interactiva de Asignatura](https://mgea.github.io/creatividadIA_play/) 
 
-* [Planning actualizado de parte 1B](https://mgea.github.io/creatividadIA/contenidos/Planning.html)
+* [Planning actualizado de parte 1B](http://127.0.0.1:4000/creatividadIA/contenidos/Planning%202026-27.html)
 
 
 #### 2 Contenidos:  
 
-* [Contenido parte B](https://mgea.github.io/creatividadIA/contenidos/Contenidos.html) 
-* [Prácticas](https://mgea.github.io/creatividadIA/practicas/Practicas.html)
-* [Software](https://mgea.github.io/creatividadIA/software/Software.html)
+* [Contenido parte B](./contenidos/contenidos.html) 
+* [Prácticas](./practicas/Practicas.html)
+* [Software](./software/Software.html)
 
+:octocat: 
 
+:octocat:
 
 #### 3 Herramientas y Software de apoyo 
 

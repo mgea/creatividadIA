@@ -4,5 +4,6 @@ theme: just-the-docs
 url: https://mgea.github.io
 baseurl: /creatividadIA
 footer_content: "Creatividad e Innovación Audiovisual / Guía estudios <br> Facultad de Comunicación y Documentación CCBYNCSA M. Gea, 2025"
-
+plugins:
+  - jemoji
 

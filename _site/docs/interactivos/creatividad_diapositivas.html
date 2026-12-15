@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creatividad e Ideación Digital — Presentación Interactiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #0f172a;
+      --bg-slide: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Barra superior de controles */
+    header {
+      height: 56px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      color: #f8fafc;
+      border-bottom: 1px solid #334155;
+      font-size: 0.875rem;
+      z-index: 20;
+    }
+
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span.badge {
+      background: var(--accent);
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button.btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.825rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.btn:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    button.btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    button.btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    button.btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Contenedor principal de la diapositiva */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-frame {
+      width: 100%;
+      max-width: 1240px;
+      height: 100%;
+      max-height: 700px;
+      background: var(--bg-slide);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Columna izquierda: Contenido */
+    .slide-content {
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .slide-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .slide-counter {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    h1.slide-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.9rem;
+      line-height: 1.18;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    p.slide-subtitle {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    blockquote.slide-quote {
+      border-left: 3px solid var(--accent);
+      background: #f8fafc;
+      padding: 11px 15px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: #334155;
+      margin-bottom: 18px;
+      line-height: 1.48;
+    }
+
+    ul.slide-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    ul.slide-points li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: #1e293b;
+    }
+
+    ul.slide-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Enlaces de la diapositiva */
+    .slide-links-section {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .links-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 9px;
+      display: block;
+    }
+
+    .links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    a.resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      padding: 5px 11px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    a.resource-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Columna derecha: Imagen ajustada al frame + botón ampliar */
+    .slide-visual {
+      position: relative;
+      background: #f8fafc;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .visual-stage {
+      flex: 1;
+      min-height: 0;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: zoom-in;
+      background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+    }
+
+    .visual-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .visual-stage:hover img {
+      transform: scale(1.018);
+      box-shadow: 0 18px 32px -6px rgba(15, 23, 42, 0.18);
+    }
+
+    .zoom-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      pointer-events: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .visual-stage:hover .zoom-badge {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .visual-caption {
+      flex-shrink: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 14px 24px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Lightbox de ampliación de imagen */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 28px;
+      cursor: zoom-out;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-toolbar {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      gap: 10px;
+      z-index: 102;
+    }
+
+    .lightbox-content {
+      max-width: 94vw;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+
+    .lightbox-content img {
+      max-width: 92vw;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      text-align: center;
+      max-width: 760px;
+      line-height: 1.45;
+    }
+
+    /* Barra de progreso inferior */
+    footer {
+      height: 44px;
+      background: #1e293b;
+      border-top: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px;
+    }
+
+    .dot {
+      width: 28px;
+      height: 6px;
+      border-radius: 999px;
+      background: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      width: 48px;
+    }
+
+    /* Modal Editor JSON en vivo */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 24px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #1e293b;
+      color: #f8fafc;
+      width: 100%;
+      max-width: 860px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      max-height: 85vh;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    textarea#json-editor {
+      width: 100%;
+      height: 420px;
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #json-status {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 900px) {
+      .slide-frame {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 260px;
+        max-height: none;
+      }
+      .slide-content {
+        padding: 24px;
+      }
+      .slide-visual {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      h1.slide-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="badge">Bloque 2B</span>
+      <span>Creatividad, Ideación y Prototipado Digital</span>
+    </div>
+    <div class="controls">
+      <button class="btn" id="btn-edit-json" title="Editar estructura JSON de diapositivas, imágenes y enlaces">
+        ⚙️ Editar JSON
+      </button>
+      <button class="btn" id="btn-prev">← Anterior</button>
+      <button class="btn btn-primary" id="btn-next">Siguiente →</button>
+    </div>
+  </header>
+
+  <main id="stage"></main>
+
+  <footer id="pagination"></footer>
+
+  <!-- Lightbox para ampliar la imagen al hacer clic -->
+  <div class="lightbox-overlay" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <div class="lightbox-toolbar">
+      <button class="btn" id="btn-close-lightbox">✕ Cerrar (Esc)</button>
+    </div>
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Modal para editar fácilmente el JSON interno -->
+  <div class="modal-overlay" id="json-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Estructura JSON de la Presentación (Editable en vivo)</h3>
+        <button class="btn" id="btn-close-modal">✕ Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.82rem; color: #cbd5e1;">
+          Modifica cualquier diapositiva, URL de imagen o enlace y pulsa <strong>Aplicar cambios</strong> para actualizar la presentación al instante.
+        </p>
+        <textarea id="json-editor" spellcheck="false"></textarea>
+      </div>
+      <div class="modal-footer">
+        <span id="json-status">Formato JSON válido</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="btn-download-json">⬇️ Descargar JSON</button>
+          <button class="btn btn-primary" id="btn-apply-json">✓ Aplicar cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ESTRUCTURA JSON INTERNA FÁCILMENTE EDITABLE
+       Cada objeto representa una diapositiva con su imagen y lista de enlaces
+       ===================================================================== -->
+  <script id="slides-data" type="application/json">
+  {
+    "tituloPresentacion": "2.1 Creatividad e Ideación Digital",
+    "diapositivas": [
+      {
+        "id": 1,
+        "categoria": "Introducción · Bloque 2B",
+        "titulo": "Creatividad e Ideación en Contenidos Digitales",
+        "subtitulo": "La creatividad no es improvisación: es un proceso estructurado para resolver problemas reales, diseñar experiencias interactivas y validar prototipos en red.",
+        "cita": "«La creatividad es el proceso de desarrollar ideas originales que aportan valor y resuelven problemas mediante etapas iterativas.» — Interaction Design Foundation (IxDF)",
+        "puntos": [
+          "Proceso mental: Etapas de Wallas y Pensamiento Lateral (De Bono).",
+          "Diseño centrado en el usuario: Design Thinking y Lean UX.",
+          "Iteración interactiva: Espiral creativa de Mitchel Resnick.",
+          "Ecosistema digital: Herramientas colaborativas y copilotos de IA."
+        ],
+        "imagen": {
+          "url": "https://img.magnific.com/vector-gratis/concepto-proceso-diseno-pagina-inicio_52683-24767.jpg?semt=ais_hybrid&w=740&q=80",
+          "alt": "Espacio de trabajo digital con esquemas de diseño e ideación",
+          "pie": "Del pensamiento divergente al prototipo interactivo en la web."
+        },
+        "enlaces": [
+          { "texto": "IxDF: Etapas de la creatividad", "url": "https://www.interaction-design.org/literature/article/what-are-the-stages-of-creativity" },
+          { "texto": "Guía ESDIMA: Proceso creativo", "url": "https://esdima.com/proceso-creativo/" }
+        ]
+      },
+      {
+        "id": 2,
+        "categoria": "01 · Proceso Cognitivo",
+        "titulo": "Las Etapas del Proceso Creativo (Graham Wallas)",
+        "subtitulo": "Formulado en The Art of Thought (1926), describe cómo madura una idea desde la investigación inicial hasta su validación técnica.",
+        "cita": "«Los procesos creativos son el conjunto de etapas desarrolladas para iniciar un proyecto o dar solución a un problema.» — Graham Wallas (1926)",
+        "puntos": [
+          "1. Preparación: Análisis del contexto, investigación y definición del reto.",
+          "2. Incubación: Asimilación inconsciente y conexión libre de referencias.",
+          "3. Iluminación: Aparición del insight o idea central de solución.",
+          "4. Verificación y Difusión: Prueba funcional del prototipo y adaptación al usuario."
+        ],
+        "imagen": {
+          "url": "https://cdn.shopify.com/s/files/1/0601/2112/0952/files/5etapasBlog.jpg?v=1655319102",
+          "alt": "Infografía de las 5 etapas del proceso creativo",
+          "pie": "Fases del proceso creativo aplicadas a proyectos digitales y de comunicación."
+        },
+        "enlaces": [
+          { "texto": "Libro original: The Art of Thought (1926)", "url": "https://archive.org/details/theartofthought/page/n5/mode/2up" },
+          { "texto": "Detalle de las 5 etapas (Genias)", "url": "https://genias.cl/blogs/blog/las-5-etapas-del-proceso-creativo" }
+        ]
+      },
+      {
+        "id": 3,
+        "categoria": "02 · Ruptura de Patrones",
+        "titulo": "Pensamiento Lateral (Edward de Bono)",
+        "subtitulo": "Método diseñado para escapar de la lógica lineal habitual: no busca la única respuesta correcta, sino alternativas disruptivas.",
+        "cita": "«No se puede cavar un hoyo en otro lugar cavando más hondo el mismo hoyo.» — Edward de Bono",
+        "puntos": [
+          "Seis Sombreros para Pensar: Evalúa datos, emociones, riesgos, beneficios y creatividad por separado.",
+          "Provocación Operativa (PO): Afirmaciones absurdas para forzar ideas fuera de lo común.",
+          "Inversión: Preguntar «¿cómo empeoraríamos este producto?» para detectar fallos ocultos.",
+          "Entrada Aleatoria y ¿What if...?: Conectar conceptos al azar con el reto digital."
+        ],
+        "imagen": {
+          "url": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Composición artística multicolor representando perspectivas creativas",
+          "pie": "Seis perspectivas paralelas para desbloquear el pensamiento divergente."
+        },
+        "enlaces": [
+          { "texto": "Guía Pensamiento Lateral (CEI)", "url": "https://cei.es/pensamiento-lateral-y-creatividad/" },
+          { "texto": "Practicar con IluminaBOT", "url": "https://character.ai/chat/oIUtBaYljEbVVYcgLirLH6IqPQQo0CgXSWe4Ml0JO0o" }
+        ]
+      },
+      {
+        "id": 4,
+        "categoria": "03 · Innovación Centrada en Personas",
+        "titulo": "Design Thinking: Pensamiento de Diseño",
+        "subtitulo": "Impulsado por Stanford (d.school) e IDEO, equilibra lo que las personas desean, lo que la tecnología permite y lo que es viable.",
+        "cita": "«El Design Thinking integra las necesidades de las personas, las posibilidades de la tecnología y los requisitos para el éxito del proyecto.» — Tim Brown (IDEO)",
+        "puntos": [
+          "Alterna pensamiento divergente (crear opciones) y convergente (tomar decisiones).",
+          "Empatizar y Definir: Observar al usuario real y acotar el problema.",
+          "Idear: Brainstorming visual y generación rápida de conceptos.",
+          "Prototipar y Testear: Construir maquetas tangibles para aprender temprano."
+        ],
+        "imagen": {
+          "url": "https://i0.wp.com/fusiona.cl/wp-content/uploads/2021/03/1fwVxAJhjEFpfp6B8HVe0YA.jpg",
+          "alt": "Diagrama de las 5 fases del Design Thinking",
+          "pie": "Ciclo iterativo de 5 fases: Empatizar, Definir, Idear, Prototipar y Evaluar."
+        },
+        "enlaces": [
+          { "texto": "IDEO Design Kit", "url": "https://www.designkit.org/" },
+          { "texto": "Stanford d.school", "url": "https://dschool.stanford.edu/" },
+          { "texto": "UOC Design Thinking Toolkit", "url": "https://design-toolkit.recursos.uoc.edu/es/design-thinking/" },
+          { "texto": "Técnicas de innovación", "url": "https://designthinking.es/tecnicas-de-innovacion/" }
+        ]
+      },
+      {
+        "id": 5,
+        "categoria": "04 · Diseño Ágil e Interactivo",
+        "titulo": "UX y Lean UX: Del Boceto al Prototipo",
+        "subtitulo": "La Experiencia de Usuario (UX) diseña interacciones fluidas y memorables mediante ciclos ágiles de Construir → Medir → Aprender.",
+        "cita": "«La experiencia de usuario abarca todos los aspectos de la interacción del usuario final con el producto digital.» — Jesse James Garrett (2010)",
+        "puntos": [
+          "Proto-personas: Hipótesis rápidas sobre quién usará nuestro contenido interactivo.",
+          "User Journey Map: Mapa paso a paso de emociones y puntos de fricción.",
+          "Wireframing rápido: Estructura funcional antes del diseño visual definitivo.",
+          "Test de guerrilla: Validación en 5 minutos con usuarios reales."
+        ],
+        "imagen": {
+          "url": "https://cdn.vev.design/cdn-cgi/image/f=auto,q=82/private/R28FFoFvjqRkOSLAKU0meXkRuZV2/image/JrWmE8gU58.png",
+          "alt": "Esquema del ciclo iterativo Lean UX",
+          "pie": "Ciclo Lean UX: minimizar documentación y maximizar experimentación con usuarios."
+        },
+        "enlaces": [
+          { "texto": "Informe UX (Vev)", "url": "https://a-mediaux.vev.site/ux-report" },
+          { "texto": "Técnicas esenciales de ideación (IxDF)", "url": "https://www.interaction-design.org/literature/article/introduction-to-the-essential-ideation-techniques-which-are-the-heart-of-design-thinking" }
+        ]
+      },
+      {
+        "id": 6,
+        "categoria": "05 · Aprendizaje e Interactividad",
+        "titulo": "Espiral del Pensamiento Creativo (Resnick)",
+        "subtitulo": "Mitchel Resnick (MIT Media Lab, creador de Scratch) propone aprender haciendo en entornos abiertos tipo sandbox.",
+        "cita": "«El éxito se basa no solamente en lo que sabes, sino en tu habilidad para pensar y actuar creativamente.» — Mitchel Resnick",
+        "puntos": [
+          "Ciclo continuo: Imaginar → Crear → Jugar → Compartir → Reflexionar → Imaginar.",
+          "Aprender haciendo (tinkering): La idea evoluciona al programar y manipular.",
+          "Creatividad social: Compartir prototipos multiplica las mejoras.",
+          "Sandboxes recomendados: Scratch, App Inventor y CodePen."
+        ],
+        "imagen": {
+          "url": "https://profuturo.education/wp-content/uploads/2021/02/18-12-2015-13-12-45-4-1.jpg",
+          "alt": "Diagrama de la espiral del pensamiento creativo de Mitchel Resnick",
+          "pie": "La espiral creativa del Lifelong Kindergarten Group (MIT Media Lab)."
+        },
+        "enlaces": [
+          { "texto": "MIT Media Lab: Mitchel Resnick", "url": "https://www.media.mit.edu/people/mres/overview/" },
+          { "texto": "TED Talk: Enseñemos a codificar", "url": "https://www.ted.com/talks/mitch_resnick_let_s_teach_kids_to_code?language=es" },
+          { "texto": "Paper: Sembrando semillas creativas", "url": "https://web.media.mit.edu/~mres/papers/sowing-seeds-spanish-translation.pdf" },
+          { "texto": "Sandbox web: CodePen", "url": "https://codepen.io/" }
+        ]
+      },
+      {
+        "id": 7,
+        "categoria": "06 · Toolkit Digital e IA",
+        "titulo": "Herramientas para Idear, Prototipar y Validar",
+        "subtitulo": "Combinación de plataformas colaborativas tradicionales con flujos asistidos por Inteligencia Artificial Generativa.",
+        "cita": "«El mejor prototipo es aquel que permite probar una hipótesis en el menor tiempo posible.»",
+        "puntos": [
+          "Ideación visual: Miro y FigJam para mapas mentales + IA para escenarios ¿What if...?",
+          "Prototipado interactivo: Figma, Scratch y CodePen para maquetas navegables en HTML/JS.",
+          "Evaluación y métricas: Formularios y test de usabilidad para iterar el diseño.",
+          "Explora y selecciona al menos 2 técnicas para tu proyecto del bloque 2B."
+        ],
+        "imagen": {
+          "url": "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Interfaz de diseño de prototipos digitales y sistemas visuales",
+          "pie": "Ecosistema de herramientas para pasar del boceto a la publicación interactiva."
+        },
+        "enlaces": [
+          { "texto": "Catálogo de técnicas de ideación", "url": "https://designthinking.es/categoria/ideacion/" },
+          { "texto": "CodePen (Prototipos HTML/CSS/JS)", "url": "https://codepen.io/" },
+          { "texto": "IDEO Design Kit", "url": "https://www.designkit.org/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    const rawScript = document.getElementById('slides-data');
+    let presentationData = JSON.parse(rawScript.textContent);
+    let currentIndex = 0;
+
+    const stageEl = document.getElementById('stage');
+    const paginationEl = document.getElementById('pagination');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    // Lightbox elementos
+    const lightboxEl = document.getElementById('image-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(url, alt, caption) {
+      if (!url) return;
+      lightboxImg.src = url;
+      lightboxImg.alt = alt || '';
+      lightboxCaption.textContent = caption || alt || '';
+      lightboxEl.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    lightboxEl.addEventListener('click', closeLightbox);
+    document.getElementById('btn-close-lightbox').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeLightbox();
+    });
+
+    // Renderizar diapositiva actual
+    function renderSlide(index) {
+      const slides = presentationData.diapositivas;
+      if (!slides || slides.length === 0) return;
+
+      currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+      const slide = slides[currentIndex];
+
+      const pointsHtml = (slide.puntos || [])
+        .map(p => `<li>${escapeHtml(p)}</li>`)
+        .join('');
+
+      const linksHtml = (slide.enlaces || [])
+        .map(link => `
+          <a class="resource-link" href="${escapeAttr(link.url)}" target="_blank" rel="noopener noreferrer">
+            <span>↗</span> ${escapeHtml(link.texto)}
+          </a>
+        `)
+        .join('');
+
+      const imgUrl = slide.imagen?.url || '';
+      const imgAlt = slide.imagen?.alt || slide.titulo;
+      const imgPie = slide.imagen?.pie || '';
+
+      stageEl.innerHTML = `
+        <article class="slide-frame">
+          <div class="slide-content">
+            <div>
+              <div class="slide-meta">
+                <span class="slide-kicker">${escapeHtml(slide.categoria || '')}</span>
+                <span class="slide-counter">Diapositiva ${currentIndex + 1} de ${slides.length}</span>
+              </div>
+              <h1 class="slide-title">${escapeHtml(slide.titulo)}</h1>
+              <p class="slide-subtitle">${escapeHtml(slide.subtitulo || '')}</p>
+              ${slide.cita ? `<blockquote class="slide-quote">${escapeHtml(slide.cita)}</blockquote>` : ''}
+              <ul class="slide-points">${pointsHtml}</ul>
+            </div>
+
+            ${linksHtml ? `
+              <div class="slide-links-section">
+                <span class="links-label">Recursos y enlaces clave</span>
+                <div class="links-grid">${linksHtml}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="slide-visual">
+            <div class="visual-stage" id="visual-trigger" title="Haz clic para ampliar la imagen">
+              <span class="zoom-badge">🔍 Clic para ampliar</span>
+              <img src="${escapeAttr(imgUrl)}" alt="${escapeAttr(imgAlt)}" />
+            </div>
+            ${imgPie ? `<div class="visual-caption"><span>${escapeHtml(imgPie)}</span></div>` : ''}
+          </div>
+        </article>
+      `;
+
+      // Evento para ampliar imagen al hacer clic
+      const visualTrigger = document.getElementById('visual-trigger');
+      if (visualTrigger) {
+        visualTrigger.addEventListener('click', () => openLightbox(imgUrl, imgAlt, imgPie));
+      }
+
+      // Actualizar botones y paginación
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === slides.length - 1;
+
+      paginationEl.innerHTML = slides
+        .map((_, idx) => `
+          <button
+            class="dot ${idx === currentIndex ? 'active' : ''}"
+            aria-label="Ir a diapositiva ${idx + 1}"
+            onclick="renderSlide(${idx})">
+          </button>
+        `)
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, '&quot;');
+    }
+
+    // Navegación con botones y teclado
+    btnPrev.addEventListener('click', () => renderSlide(currentIndex - 1));
+    btnNext.addEventListener('click', () => renderSlide(currentIndex + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (lightboxEl.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+      if (document.getElementById('json-modal').classList.contains('open')) {
+        if (e.key === 'Escape') document.getElementById('json-modal').classList.remove('open');
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') renderSlide(currentIndex + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') renderSlide(currentIndex - 1);
+    });
+
+    // Lógica del editor JSON en vivo
+    const modal = document.getElementById('json-modal');
+    const jsonEditor = document.getElementById('json-editor');
+    const jsonStatus = document.getElementById('json-status');
+
+    document.getElementById('btn-edit-json').addEventListener('click', () => {
+      jsonEditor.value = JSON.stringify(presentationData, null, 2);
+      jsonStatus.textContent = 'Listo para editar';
+      jsonStatus.style.color = '#94a3b8';
+      modal.classList.add('open');
+    });
+
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    document.getElementById('btn-apply-json').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(jsonEditor.value);
+        if (!Array.isArray(parsed.diapositivas)) {
+          throw new Error('El JSON debe contener un array "diapositivas".');
+        }
+        presentationData = parsed;
+        rawScript.textContent = JSON.stringify(parsed, null, 2);
+        renderSlide(0);
+        modal.classList.remove('open');
+      } catch (err) {
+        jsonStatus.textContent = 'Error de sintaxis JSON: ' + err.message;
+        jsonStatus.style.color = '#f87171';
+      }
+    });
+
+    document.getElementById('btn-download-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(presentationData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'diapositivas_creatividad.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Inicializar
+    renderSlide(0);
+  </script>
+</body>
+</html>
