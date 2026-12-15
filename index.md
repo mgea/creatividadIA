@@ -28,39 +28,47 @@ En este espacio podrás acceder a los contenidos de la asignatura en formato **w
 
 * [Presentación interactiva de Asignatura](https://mgea.github.io/cdncav/) 
 
-* [Planning actualizado de parte 1B](_Planning.md)
+* [Planning actualizado de parte 1B](https://mgea.github.io/creatividadIA/contenidos/Planning.html)
 
 
 #### 2 Contenidos:  
 
-* [Contenido parte B](https://github.com/mgea/CRIAv/wiki) 
-* [Prácticas](./practicas/readme.md)
-* [Software](.)
+* [Contenido parte B](https://mgea.github.io/creatividadIA/contenidos/Contenidos.html) 
+* [Prácticas](https://mgea.github.io/creatividadIA/practicas/Practicas.html)
+* [Software](https://mgea.github.io/creatividadIA/software/Software.html)
 
 
 
 #### 3 Herramientas y Software de apoyo 
 
 * [TSB - Transmedia Story Builder](https://mgea.github.io/TSBuilder/)   /    [:octocat: ](https://github.com/mgea/TSBuilder) 
-* [Vibe Coding Profile Card](https://mgea.github.io/ViveCodingCards/)   /  [:octocat:](https://github.com/mgea/ViveCodingCards)
+* [UI - Style Cards](https://mgea.github.io/UI_Cards/)   /  [:octocat:](https://github.com/mgea/UI_Cards)
+* [UI - Personal Profile Card launcher](https://mgea.github.io/UI_profileCard/)   /  [:octocat:](https://github.com/mgea/UI_profileCard)
 
  
 
 #### 4 Repositorios de ayuda para realizar prácticas
 
 * [Storytelling HALL OF FAME](https://github.com/mgea/storytelling) (Proyectos seleccionados de estudiantes de diferente ediciones) 
-* [Plantilla proyecto](https://github.com/mgea/my_storytelling) (repositorio "my_storytelling" de plantilla para crear los proyecto de prácticas de Storytelling) 
+* Como **repositorio personal** crearemos un fork de  [UI Proflie Card](https://github.com/mgea/UI_profileCard)
+* Como **repositorio del proyecto del grupo** crearemos un fork de   [TSB - Transmedia Story Builder ](https://github.com/mgea/TSBuilder) 
 
 
 
 
+
+
+
+### Updates
+
+* Los cambios del repositorio están 
 
 
 
 ---
-[Creatividad e Innovación Audiovisual](https://github.com/mgea/CRIAv) / [Guía estudios](https://www.ugr.es/estudiantes/grados/grado-comunicacion-audiovisual/creacion-difusion-nuevos-contenidos-audiovis)
+[Creatividad e Innovación Audiovisual](https://github.com/mgea/creatividadIA) / [Guía estudios](https://www.ugr.es/estudiantes/grados/grado-comunicacion-audiovisual/creacion-difusion-nuevos-contenidos-audiovis)
 
 [Facultad de Comunicación y Documentación](https://fcd.ugr.es/)
 
-CCBYNCSA M. Gea, 2026
+CCBYNCSA M. Gea, 2027
 
