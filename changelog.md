@@ -72,7 +72,13 @@ Todos los cambios notables de este proyecto se documentarán en este archivo.
 
 
 
- 
+####  Modificaciones 2026-12-15 
+
+* Repositorio de presentacion de la asignatura - cambiado de https://github.com/mgea/CDNCAv a https://github.com/mgea/play_creatividadIA (asociado a repositorio local)
+
+
+
+
 
 ---
 [Creatividad e Innovación Audiovisual](https://github.com/mgea/creatividadIA) / [Guía estudios](https://www.ugr.es/estudiantes/grados/grado-comunicacion-audiovisual/creacion-difusion-nuevos-contenidos-audiovis)
