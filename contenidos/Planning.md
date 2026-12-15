@@ -7,7 +7,7 @@ has_children: true
 
 
 
-## Planning parte-B (Miguel Gea, Lunes 11:00h-13:00h)
+## Planning previsto parte-B (Miguel Gea, Lunes 11-13:00h)
 
 
 | Sem  | Tema       | Contenido                        | Tool         | Práctica |

@@ -26,7 +26,7 @@ En este espacio podrás acceder a los contenidos de la asignatura en formato **w
 
 #### 1 Materiales de apoyo. Enlaces a: 
 
-* [Presentación interactiva de Asignatura](https://mgea.github.io/cdncav/) 
+* [Presentación interactiva de Asignatura](https://mgea.github.io/creatividadIA_play/) 
 
 * [Planning actualizado de parte 1B](https://mgea.github.io/creatividadIA/contenidos/Planning.html)
 
